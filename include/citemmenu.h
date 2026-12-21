@@ -46,10 +46,13 @@ public:
   void SetContext (lxStringList context);
   void SetSubMenu (CPMenu * submenu);
   CPMenu * GetSubMenu (void);
+  void ResetPointer (void);
 //eventos
   void button_press (SDL_Event event);
   void button_release (SDL_Event event);
   void focus_out (void);
+  void pointer_in (void);
+  void pointer_out (void);
   void (CControl::*EvMenuActive) (CControl * control);
 };
 

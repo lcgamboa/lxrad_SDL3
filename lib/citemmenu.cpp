@@ -46,15 +46,14 @@ CItemMenu::Draw (void)
 {
  if ((!Visible) || (Paint == NULL)) return;
 
- Width = GetTextWidth () + 2;
- Height = GetTextHeight ();
-
  CPMenu *PMenu = dynamic_cast<CPMenu *> (Owner);
  CMenu *Menu = dynamic_cast<CMenu *> (Owner);
 
+ Width = GetTextWidth () + 2;
+ Height = GetTextHeight ();
+
  if (Menu != NULL)
   {
-
    Y = 2;
    X = Menu->NextItemX;
    Menu->NextItemX += Width + 20;
@@ -63,17 +62,82 @@ CItemMenu::Draw (void)
 
  if (PMenu != NULL)
   {
-   X = 4+PMenu->NextItemX;
+   //Use the full popup width so the focus highlight spans the whole row.
+   X = 2;
+   Width = PMenu->GetWidth () - 4;
    Y = PMenu->NextItemY + 4;
    PMenu->NextItemY += Height + 4;
 
-      if((PMenu->NextItemY / (Height + 4)) == 30)
-       {
-          PMenu->NextItemY=0;
-          PMenu->NextItemX+= PMenu->GetWidth ()/((PMenu->GetChildCount ()/30)+1);
-       }
+   if ((PMenu->NextItemY / (Height + 4)) == 30)
+    {
+     PMenu->NextItemY = 0;
+     PMenu->NextItemX += PMenu->GetWidth () / ((PMenu->GetChildCount () / 30) + 1);
+    }
   }
- CLabel::Draw ();
+
+ SDL_Color bg = Owner ? (SDL_Color) Owner->GetColor () : ColorByName ("light gray");
+ SDL_Color highlight = ColorByRGB (53, 132, 228);
+ SDL_Color fg = Color;
+
+ Paint->InitDraw (this);
+
+ if (Menu != NULL)
+  {
+   //Do not paint over the bottom frame lines of the menu bar.
+   Paint->Pen.SetColor (bg);
+   Paint->Rectangle (-3, 0, Width + 6, Height - 2);
+   if (PointerOn)
+    fg = highlight;
+  }
+ else if (PointerOn)
+  {
+   if (PMenu != NULL)
+    {
+     Paint->Pen.SetColor (highlight);
+     Paint->Rectangle (0, 0, Width, Height);
+     fg = ColorByRGB (255, 255, 255);
+    }
+   else
+    {
+     Paint->Pen.SetColor (bg);
+     Paint->Rectangle (0, 0, Width, Height);
+     fg = highlight;
+    }
+  }
+ else
+  {
+   Paint->Pen.SetColor (bg);
+   Paint->Rectangle (0, 0, Width, Height);
+  }
+
+ Paint->Pen.SetFgColor (fg);
+ Paint->Pen.SetBgColor (bg);
+
+ int tx = 1;
+ int ty = ((int) Height - (int) GetTextHeight ()) / 2;
+ if (PMenu != NULL)
+  {
+   tx = 3;
+  }
+ else
+  {
+   tx = ((int) Width - (int) GetTextWidth ()) / 2;
+   if (tx < 1)
+    tx = 1;
+  }
+
+ Paint->Text (Text, tx, ty);
+
+ if (PointerOn && (Menu != NULL))
+  {
+   //Focused top level menu entry: blue text with a blue underline.
+   Paint->Pen.SetColor (highlight);
+   Paint->Rectangle (-3, Height - 4, Width + 6, 3);
+  }
+
+ on_draw ();
+ if (Win != NULL)
+  Win->SetRedraw ();
 }
 
 int
@@ -92,6 +156,12 @@ CPMenu *
 CItemMenu::GetSubMenu (void)
 {
  return SubMenu;
+}
+
+void
+CItemMenu::ResetPointer (void)
+{
+ PointerOn = false;
 }
 
 lxStringList
@@ -148,7 +218,7 @@ CItemMenu::button_press (SDL_Event event)
  CPMenu *PMenu = dynamic_cast<CPMenu *> (Owner);
  if (PMenu != NULL)
   {
-   PMenu->HideExclusive ();
+   PMenu->CloseMenu ();
    //XSync(GetWin()->GetADisplay(),false);
    //      XFlush(GetWin()->GetADisplay());
    CControl::button_press (event);
@@ -183,7 +253,9 @@ CItemMenu::button_press (SDL_Event event)
    if(!SubMenu->GetWWindow ())     
      SubMenu->WCreate (Win);
    CalcRXY ();
+   SubMenu->ResetItems ();
    SubMenu->SetOpenerRect (GetRX (), GetRY (), Width, Height);
+   SubMenu->SetOpenerControl (this);
    //SubMenu->Show ();
    SubMenu->Draw ();
    SubMenu->ShowExclusive ();
@@ -198,7 +270,7 @@ CItemMenu::button_release (SDL_Event event)
  if (SubMenu)
   {
     //SubMenu->WDestroy ();
-    SubMenu->HideExclusive ();
+    SubMenu->CloseMenu ();
   }
  //CControl::button_release (event);
 };
@@ -209,8 +281,22 @@ CItemMenu::focus_out (void)
  if (SubMenu != NULL)
   {
     //SubMenu->WDestroy ();
-    SubMenu->HideExclusive ();
+    SubMenu->CloseMenu ();
   }
   //CControl::focus_out ();
+}
+
+void
+CItemMenu::pointer_in (void)
+{
+ CControl::pointer_in ();
+ Draw ();
+}
+
+void
+CItemMenu::pointer_out (void)
+{
+ CControl::pointer_out ();
+ Draw ();
 };
 

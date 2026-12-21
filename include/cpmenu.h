@@ -38,6 +38,7 @@ private:
   bool HasOpener;
   int OpenerX, OpenerY;
   uint OpenerW, OpenerH;
+  CControl *OpenerControl;
   lxString MenuItems;	  
   CItemMenu IMenu;
 public:
@@ -46,7 +47,10 @@ public:
   CPMenu(void);
 //   ~CPMenu (void);
   void SetOpenerRect(int x, int y, uint w, uint h);
+  void SetOpenerControl(CControl *opener);
   void ClearOpener(void);
+  void ResetItems(void);
+  void CloseMenu(void);
   void Draw (void);
   int Create (CControl * control);
   void SetMenuItems(lxString mitens);

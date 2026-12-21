@@ -46,6 +46,7 @@ CPMenu::CPMenu (void)
   OpenerY = 0;
   OpenerW = 0;
   OpenerH = 0;
+  OpenerControl = NULL;
   SetClass ("CPMenu");
   SetVisible (false);
   SetOverrideRedirect (true);
@@ -69,10 +70,41 @@ CPMenu::SetOpenerRect(int x, int y, uint w, uint h)
 }
 
 void
+CPMenu::SetOpenerControl(CControl *opener)
+{
+  OpenerControl = opener;
+}
+
+void
+CPMenu::ResetItems(void)
+{
+  for (int i = 0; i <= ChildCount; i++)
+   {
+    CItemMenu *item = dynamic_cast<CItemMenu *> (Child[i]);
+    if (item)
+     item->ResetPointer ();
+   }
+}
+
+void
 CPMenu::ClearOpener(void)
 {
   HasOpener = false;
   MouseEntered = false;
+  if (OpenerControl)
+   {
+    CControl *opener = OpenerControl;
+    OpenerControl = NULL;
+    opener->pointer_out ();
+   }
+}
+
+void
+CPMenu::CloseMenu(void)
+{
+  ResetItems ();
+  ClearOpener ();
+  HideExclusive ();
 }
 
 int
@@ -248,8 +280,6 @@ CPMenu::button_press (SDL_Event event)
 void
 CPMenu::on_leave (void)
 {
-  MouseEntered = false;
-  HasOpener = false;
-  HideExclusive ();
+  CloseMenu ();
   CWindow::on_leave ();
 };

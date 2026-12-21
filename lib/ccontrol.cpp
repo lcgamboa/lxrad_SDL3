@@ -1213,6 +1213,7 @@ CControl::button_press(SDL_Event event)
 #endif
 
    PopupMenu->ClearOpener ();
+   PopupMenu->ResetItems ();
    PopupMenu->Draw ();
    PopupMenu->ShowExclusive ();
 
