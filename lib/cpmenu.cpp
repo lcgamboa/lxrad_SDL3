@@ -238,7 +238,7 @@ CPMenu::WEvents(SDL_Event WEvent)
 #ifdef _ONEWIN
  if ((WEvent.type == SDL_EVENT_MOUSE_MOTION) && (Application->GetModalWindow () == this))
   {
-   double scale = Application->GetGlobalScale ();
+   double scale = Application->GetUserScale ();
    int mx = (int) (WEvent.motion.x / scale);
    int my = (int) (WEvent.motion.y / scale);
 

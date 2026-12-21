@@ -52,6 +52,7 @@ CApplication::CApplication(void)
  HintY = 0;
  MWindow = NULL;
  Gscale = 1.0;
+ Dpiscale = 1.0;
  OffsetX = 0;
  OffsetY = 0;
  mdx = 0;
@@ -740,6 +741,12 @@ CApplication::RemoveTimer(CTimer *tm)
 double
 CApplication::GetGlobalScale(void)
 {
+ return Gscale * Dpiscale;
+}
+
+double
+CApplication::GetUserScale(void)
+{
  return Gscale;
 }
 
@@ -747,6 +754,19 @@ void
 CApplication::SetGlobalScale(double gscale)
 {
  Gscale = gscale;
+}
+
+double
+CApplication::GetDevicePixelRatio(void)
+{
+ return Dpiscale;
+}
+
+void
+CApplication::SetDevicePixelRatio(double dpiscale)
+{
+ if (dpiscale > 0.0)
+  Dpiscale = dpiscale;
 }
 
 void

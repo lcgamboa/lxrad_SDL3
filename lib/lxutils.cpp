@@ -318,6 +318,8 @@ lxImage::LoadFile(const lxString fname, int orientation, float scalex, float sca
 
 bool 
 lxImage::CreateBlank(const unsigned int width, const unsigned int height, int orientation, double scalex, double  scaley ){
+     scalex *= Application->GetGlobalScale ();
+     scaley *= Application->GetGlobalScale ();
      SDL_Surface * Surface = SDL_CreateSurface ((int) (width * scalex),
                                                 (int) (height * scaley),
                                                 SDL_PIXELFORMAT_RGBA32);

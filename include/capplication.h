@@ -60,6 +60,7 @@ private:
   CWindow * LMWindow; //Last Modal Window
   TTF_Font * fontlist[FONT_MAX*2];
   double Gscale;
+  double Dpiscale;
   int OffsetX;
   int OffsetY;
   int mdx;
@@ -94,7 +95,10 @@ public:
   lxString GetTitle ();
   void SetHintControl(CControl* hcontrol,int x,int y);
   double GetGlobalScale(void);
+  double GetUserScale(void);
   void SetGlobalScale(double gscale);
+  double GetDevicePixelRatio(void);
+  void SetDevicePixelRatio(double dpiscale);
   void SetOffsetX(int xo);
   void SetOffsetY(int yo);
   int GetOffsetX(void);

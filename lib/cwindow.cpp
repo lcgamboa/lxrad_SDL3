@@ -36,6 +36,31 @@
 #endif
 
 #ifdef _ONEWIN
+#ifdef __EMSCRIPTEN__
+static void
+lxrad_update_canvas_size(void)
+{
+ double width, height;
+ emscripten_get_element_css_size ("#canvas", &width, &height);
+ double dpr = emscripten_get_device_pixel_ratio ();
+ if (dpr <= 0.0)
+  {
+   dpr = 1.0;
+  }
+ Application->SetDevicePixelRatio (dpr);
+ int canvas_w = (int) (width * dpr + 0.5);
+ int canvas_h = (int) (height * dpr + 0.5);
+ if (canvas_w < 1)
+  {
+   canvas_w = 1;
+  }
+ if (canvas_h < 1)
+  {
+   canvas_h = 1;
+  }
+ emscripten_set_canvas_element_size ("#canvas", canvas_w, canvas_h);
+}
+#endif
 extern "C"
 {
 
@@ -43,9 +68,7 @@ extern "C"
  lxrad_scale_update(void)
  {
 #ifdef __EMSCRIPTEN__
-  double width, height;
-  emscripten_get_element_css_size ("#canvas", &width, &height);
-  emscripten_set_canvas_element_size ("#canvas", int(width), int(height));
+  lxrad_update_canvas_size ();
   /*
   SDL_SetRenderLogicalPresentation (Application->GetARootWindow ()->GetRenderer (),
                                     (int) (width * gscale), (int) (height * gscale),
@@ -66,7 +89,7 @@ extern "C"
  void
  lxrad_scale_up(void)
  {
-  double gscale = Application->GetGlobalScale ();
+  double gscale = Application->GetUserScale ();
 
   gscale += 0.1;
 
@@ -87,7 +110,7 @@ extern "C"
  void
  lxrad_scale_down(void)
  {
-  double gscale = Application->GetGlobalScale ();
+  double gscale = Application->GetUserScale ();
 
   gscale -= 0.1;
 
@@ -173,7 +196,11 @@ CWindow::WCreate(CWindow* window)
    if (ORedirect)
     WWindow = SDL_CreateWindow (Title.c_str (), Width, Height, SDL_WINDOW_HIDDEN | SDL_WINDOW_BORDERLESS);
    else
+#ifdef __EMSCRIPTEN__
+    WWindow = SDL_CreateWindow (Title.c_str (), Width, Height, SDL_WINDOW_HIDDEN | SDL_WINDOW_RESIZABLE | SDL_WINDOW_HIGH_PIXEL_DENSITY);
+#else
     WWindow = SDL_CreateWindow (Title.c_str (), Width, Height, SDL_WINDOW_HIDDEN | SDL_WINDOW_RESIZABLE);
+#endif
 
    if (WWindow == NULL)
     {
@@ -702,9 +729,6 @@ bool
 CWindow::WEvents(SDL_Event WEvent)
 {
  int ret = 0;
-#ifdef __EMSCRIPTEN__
- double width, height;
-#endif
  switch (WEvent.type)
   {
   case SDL_EVENT_WINDOW_SHOWN:
@@ -750,8 +774,7 @@ CWindow::WEvents(SDL_Event WEvent)
    Draw ();
 #else
 #ifdef __EMSCRIPTEN__
-   emscripten_get_element_css_size ("#canvas", &width, &height);
-   emscripten_set_canvas_element_size ("#canvas", int(width), int(height));
+   lxrad_update_canvas_size ();
 #endif
    {
     CWindow * root = Application->GetARootWindow ();
@@ -779,8 +802,7 @@ CWindow::WEvents(SDL_Event WEvent)
    Draw ();
 #else
 #ifdef __EMSCRIPTEN__
-   emscripten_get_element_css_size ("#canvas", &width, &height);
-   emscripten_set_canvas_element_size ("#canvas", int(width), int(height));
+   lxrad_update_canvas_size ();
 #endif
    {
     CWindow * root = Application->GetARootWindow ();
@@ -863,8 +885,8 @@ CWindow::WEvents(SDL_Event WEvent)
 #ifdef _ONEWIN
   case SDL_EVENT_MOUSE_BUTTON_DOWN:
   case SDL_EVENT_MOUSE_BUTTON_UP:
-   WEvent.button.x /= Application->GetGlobalScale ();
-   WEvent.button.y /= Application->GetGlobalScale ();
+   WEvent.button.x /= Application->GetUserScale ();
+   WEvent.button.y /= Application->GetUserScale ();
 
    if (!ORedirect)
     {
@@ -912,8 +934,8 @@ CWindow::WEvents(SDL_Event WEvent)
    ret = 1;
    break;
   case SDL_EVENT_MOUSE_MOTION:
-   WEvent.motion.x /= Application->GetGlobalScale ();
-   WEvent.motion.y /= Application->GetGlobalScale ();
+   WEvent.motion.x /= Application->GetUserScale ();
+   WEvent.motion.y /= Application->GetUserScale ();
 
    if (move_on == 1)
     {
