@@ -53,7 +53,10 @@ protected:
   double Max;
   double Inc;
   int Digits;
+  double LastEventValue;
   int CEvent (int event);
+  void CommitEdit (void);
+  void StepValue (int direction);
 public:
     CSpind (void);
    ~CSpind (void);
@@ -77,6 +80,7 @@ public:
   int GetDigits(void);
   //eventos
   void EditKeyPress (CControl * control, const uint key, const uint hk, uint mask);
+  void EditFocusOut (CControl * control);
   void TButtonPress1 (CControl * control, const uint button, const uint x, const uint y, const uint state);
   void TButtonPress2 (CControl * control, const uint button, const uint x, const uint y, const uint state);
   void (CControl::*EvOnChangeSpinDouble) (CControl * control);

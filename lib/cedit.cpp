@@ -30,11 +30,14 @@ CCursor::CCursor ()
   SetWidth (1);
   SetHeight (1);
   SetVisible (false);
+  SetColor ("black");
 };
 
 int
 CCursor::Create (CControl * control)
 {
+  if (!ColorSet)
+    SetColor ("black");
   CControl::Create (control);
   return 1;
 }
@@ -44,9 +47,19 @@ CCursor::Draw (void)
 {
   if ((!Visible)||(Paint == NULL))return;
   Paint->InitDraw (this);
+  Paint->Pen.SetColor (Color);
   Paint->Rectangle (0,0, Width, Height);
   CControl::Draw ();
 };
+
+static int
+MeasureText (TTF_Font *font, const lxString & text)
+{
+  int width = 0;
+  if (text.size () > 0)
+    TTF_GetStringSize (font, text.c_str (), 0, &width, NULL);
+  return width;
+}
 
 // CEdit_____________________________________________________________
 
@@ -101,38 +114,82 @@ CEdit::Draw ()
 void
 CEdit::DrawCursor (void)
 {
-  if ((Win == NULL) || !(GetFocus ()))
-    return;
+  if ((Win == NULL) || !(GetFocus ()) || ReadOnly)
+    {
+      Cursor->SetVisible (false);
+      return;
+    }
+
+  TTF_Font *font = CFont.GetTTFFont ();
+  lxString text = Text->GetText ();
+  uint cursorpos = CursorPos;
+  uint pointer = Text->GetTextPointer ();
+  int innerWidth = ((int)Width > 10) ? ((int)Width - 10) : ((int)Width - 4);
+  int cursorOffset = 0;
+  int visibleWidth = 0;
+  int xo = 5;
   int x = 0;
+  CAlign align = Text->GetAlign ();
 
-  //x = TTF_GetStringSize (CFont, Text->GetText ().c_str (), 0, GetCursorPos ()) - Text->GetTextPosition ();
+  if (cursorpos > text.size ())
+    cursorpos = text.size ();
 
-  TTF_GetStringSize (CFont.GetTTFFont (), Text->GetText ().c_str (), 0, &x, NULL);
-  x-= Text->GetTextPosition ();
+  if ((innerWidth < 1) || (pointer > text.size ()))
+    pointer = 0;
 
-/*
-  cout << "x              =" << x << endl;
-  cout << "width          =" << Width << endl;
-  cout << "Cursorposition =" << GetCursorPos () << endl;
-  cout << "Textposition   =" << Text->GetTextPosition () << endl;
-  cout << "Textpointer    =" << Text->GetTextPointer () << endl;
-  cout << "TextMaxDisplay =" << Text->GetTextMaxDisplay () << endl;
-  cout << "---------------\n";
-*/
-  /*
-     if (x < -5)
-     Text->DecTextPointer ();
+  // Reset scrolling when the whole text fits in the edit area.
+  if (MeasureText (font, text) <= innerWidth)
+    pointer = 0;
+  else if (pointer > cursorpos)
+    pointer = cursorpos;
 
-     if ((x+6) > ((int) (Width)))
-     Text->IncTextPointer ();
-   */
-  if (x < 2) x=2;
-  if (x > (int)(Width - 2)) x=Width-2;
+  // Scroll right while the text between the pointer and the cursor is too wide.
+  if (cursorpos > pointer)
+    {
+      lxString part = text.substr (pointer, cursorpos - pointer);
+      cursorOffset = MeasureText (font, part);
+      while ((pointer < cursorpos) && (cursorOffset > innerWidth))
+	{
+	  pointer++;
+	  while ((pointer < cursorpos) && ((text.c_str ()[pointer] & 0xC0) == 0x80))
+	    pointer++;
+	  if (cursorpos > pointer)
+	    cursorOffset = MeasureText (font, text.substr (pointer, cursorpos - pointer));
+	  else
+	    cursorOffset = 0;
+	}
+    }
+
+  Text->SetTextPointer (pointer);
+
+  if (pointer < text.size ())
+    visibleWidth = MeasureText (font, text.substr (pointer, text.size () - pointer));
+
+  switch (align)
+    {
+    case CA_RIGHT:
+      xo = (int)Width - visibleWidth - 5;
+      break;
+    case CA_CENTER:
+      xo = ((int)Width - visibleWidth) / 2;
+      break;
+    case CA_LEFT:
+    default:
+      xo = 5;
+      break;
+    };
+
+  x = xo + cursorOffset;
+  if (x < 2)
+    x = 2;
+  if (x > (int)(Width - 2))
+    x = Width - 2;
 
   Cursor->SetVisible (false);
   Cursor->SetX (x);
-  Cursor->SetY ((Height-(Text->GetTextHeight ()+2))/2);
-  Cursor->SetHeight (Text->GetTextHeight ()+2);
+  Cursor->SetY ((Height - (Text->GetTextHeight () + 2)) / 2);
+  Cursor->SetWidth (1);
+  Cursor->SetHeight (Text->GetTextHeight () + 2);
   Cursor->SetVisible (true);
 };
 
@@ -140,12 +197,14 @@ lxStringList CEdit::GetContext (void)
 {
   CControl::GetContext ();
   Context.AddLine ("Text=" + GetText () + ";lxString");
+  Context.AddLine (xml_out (lxT ("ReadOnly"), lxT ("bool"), itoa (GetReadOnly ())));
   return Context;
 };
 
 void
 CEdit::SetContext (lxStringList context)
 {
+  lxString name, type, value;
   Erase ();
   CControl::SetContext (context);
   for (uint i = 0; i < context.GetLinesCount (); i++)
@@ -155,6 +214,9 @@ CEdit::SetContext (lxStringList context)
       eqparse (line, arg);
       if (line.compare ("Text") == 0)
 	SetText (arg);
+      xml_in (context.GetLine (i), name, type, value);
+      if (name.compare (lxT ("ReadOnly")) == 0)
+	SetReadOnly (atoi (value) != 0);
     };
   Draw ();
 };
@@ -180,6 +242,9 @@ void
 CEdit::SetReadOnly (bool r)
 {
   ReadOnly = r;
+  if (ReadOnly && (Cursor != NULL))
+    Cursor->SetVisible (false);
+  Draw ();
 };
 
 bool CEdit::GetReadOnly (void)
@@ -215,25 +280,8 @@ void
 CEdit::SetCursorPos (uint cursorpos)
 {
   CursorPos = cursorpos;
-  if (((int) Text->GetText ().size () - (int) Text->GetTextMaxDisplay ()) > 0)
-    {
-      int mdisp = (int) Text->GetTextMaxDisplay ();
-      int pointer = (int) CursorPos - mdisp;
-
-      if (pointer > (int) Text->GetTextPointer ())
-	{
-	  Text->SetTextPointer (pointer);
-	}
-      else
-	{
-	  if (Text->GetTextPointer () == CursorPos + 1)
-	    Text->SetTextPointer (Text->GetTextPointer () - 1);
-	};
-    }
-  else
-    {
-      Text->SetTextPointer (0);
-    };
+  if (CursorPos > Text->GetText ().size ())
+    CursorPos = Text->GetText ().size ();
   Draw ();
   Update();
 };

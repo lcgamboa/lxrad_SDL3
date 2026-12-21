@@ -25,6 +25,36 @@
 
 #include"../include/cspind.h"
 
+#include<ctype.h>
+#include<errno.h>
+#include<math.h>
+#include<stdlib.h>
+
+static bool
+ParseDoubleText (const lxString & text, double & value)
+{
+  const char *start = text.c_str ();
+  char *end = NULL;
+  double parsed;
+
+  while ((*start != '\0') && isspace ((unsigned char)*start))
+    start++;
+  if (*start == '\0')
+    return false;
+
+  errno = 0;
+  parsed = strtod (start, &end);
+  if ((end == start) || (errno == ERANGE) || !isfinite (parsed))
+    return false;
+
+  while ((*end != '\0') && isspace ((unsigned char)*end))
+    end++;
+  if (*end != '\0')
+    return false;
+
+  value = parsed;
+  return true;
+}
 
 // CSpind_____________________________________________________________
 
@@ -35,6 +65,7 @@ CSpind::CSpind (void)
   Max=100;
   Inc=1;
   Digits=1;
+  LastEventValue=Value;
   EvOnChangeSpinDouble=NULL;
   
   SetClass ("CSpind");
@@ -43,6 +74,7 @@ CSpind::CSpind (void)
   edit1.SetReadOnly (false);
   edit1.SetFOwner (this);
   edit1.EvKeyboardPress = EVKEYBOARDPRESS & CSpind::EditKeyPress;
+  edit1.EvOnFocusOut = EVONFOCUSOUT & CSpind::EditFocusOut;
 
   tbutton1.SetFOwner (this);
   tbutton1.EvMouseButtonPress = EVMOUSEBUTTONPRESS & CSpind::TButtonPress1;
@@ -57,6 +89,7 @@ CSpind::CSpind (void)
   CreateChild (&edit1);
   CreateChild (&tbutton1);
   CreateChild (&tbutton2);
+  SetValue (Value);
 }
 
 CSpind::~CSpind (void)
@@ -154,7 +187,10 @@ void
 CSpind::SetValue(double v)
 {	
   Value=v;
+  LastEventValue=v;
   edit1.SetText(lxString().Printf("%.*lf",Digits,Value));  
+  if (edit1.GetCursorPos () > edit1.GetText ().size ())
+    edit1.SetCursorPos (edit1.GetText ().size ());
 }
 
 double 
@@ -213,23 +249,97 @@ CSpind::GetDigits(void)
 }
 
 void
+CSpind::CommitEdit (void)
+{
+  double parsed;
+  bool valid = ParseDoubleText (edit1.GetText (), parsed);
+
+  if (valid)
+    {
+      if (parsed > Max)
+	parsed = Max;
+      if (parsed < Min)
+	parsed = Min;
+      Value = parsed;
+    }
+  edit1.SetText (lxString().Printf ("%.*lf", Digits, Value));
+  if (edit1.GetCursorPos () > edit1.GetText ().size ())
+    edit1.SetCursorPos (edit1.GetText ().size ());
+
+  if (Value != LastEventValue)
+    {
+      LastEventValue = Value;
+      if ((FOwner) && (EvOnChangeSpinDouble))
+	(FOwner->*EvOnChangeSpinDouble) (this);
+    }
+}
+
+void
+CSpind::StepValue (int direction)
+{
+  double oldValue;
+
+  CommitEdit ();
+  oldValue = Value;
+  Value += (direction * Inc);
+  if (Value > Max)
+    Value = Max;
+  if (Value < Min)
+    Value = Min;
+  if (Value != oldValue)
+    {
+      SetValue (Value);
+      if ((FOwner) && (EvOnChangeSpinDouble))
+	(FOwner->*EvOnChangeSpinDouble) (this);
+    }
+}
+
+void
 CSpind::EditKeyPress (CControl * control, const uint key, const uint hk, uint mask)
 {
+  switch ((SDL_Keycode)key)
+    {
+    case SDLK_UP:
+      StepValue (1);
+      break;
+    case SDLK_DOWN:
+      StepValue (-1);
+      break;
+    case SDLK_RETURN:
+      CommitEdit ();
+      break;
+    case SDLK_LEFT:
+    case SDLK_RIGHT:
+    case SDLK_LSHIFT:
+    case SDLK_RSHIFT:
+    case SDLK_CAPSLOCK:
+      break;
+    default:
+      {
+	double parsed;
+	if (ParseDoubleText (edit1.GetText (), parsed) &&
+	    (parsed >= Min) && (parsed <= Max))
+	  Value = parsed;
+      }
+      break;
+    }
   Update ();
 };
 
 void
+CSpind::EditFocusOut (CControl * control)
+{
+  CommitEdit ();
+}
+
+void
 CSpind::TButtonPress1 (CControl * control, uint button, uint x, uint y, uint state)
 {
-  Value+=Inc;
-  if(Value > Max)Value=Max;
-  SetValue(Value);
+  StepValue (1);
 };
 
 void
 CSpind::TButtonPress2 (CControl * control, uint button, uint x, uint y, uint state)
 {
-  Value-=Inc;
-  if(Value < Min)Value=Min;
-  SetValue(Value);
+  StepValue (-1);
 };

@@ -52,7 +52,10 @@ protected:
   int Min;
   int Max;
   int Inc;
+  int LastEventValue;
   int CEvent (int event);
+  void CommitEdit (void);
+  void StepValue (int direction);
 public:
     CSpin (void);
    ~CSpin (void);
@@ -74,6 +77,7 @@ public:
   int GetInc (void);
   //eventos
   void EditKeyPress (CControl * control, const uint key, const uint hk, uint mask);
+  void EditFocusOut (CControl * control);
   void TButtonPress1 (CControl * control, const uint button, const uint x, const uint y, const uint state);
   void TButtonPress2 (CControl * control, const uint button, const uint x, const uint y, const uint state);
   void (CControl::*EvOnChangeSpin) (CControl * control);
