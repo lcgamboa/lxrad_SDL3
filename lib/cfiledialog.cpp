@@ -192,7 +192,18 @@ CFileDialog::ListOnFileSelected (CControl * flist)
 lxString
 CFileDialog::GetFileName (void)
 {
-  return GetDir()+"/"+FileName;
+  lxString dir = GetDir ();
+
+  if ((FileName.size () > 0) && (FileName.c_str ()[0] == '/'))
+    return FileName;
+
+  if (dir.size () == 0)
+    return FileName;
+
+  if (dir.c_str ()[dir.size () - 1] == '/')
+    return dir + FileName;
+
+  return dir + "/" + FileName;
 };
 
 lxString
@@ -204,7 +215,24 @@ CFileDialog::GetDir (void)
 void
 CFileDialog::SetFileName (lxString filename)
 {
-  FileName = filename;
+  int pos = filename.rfind ("/");
+  int pos_win = filename.rfind ("\\");
+
+  if (pos_win > pos)
+    pos = pos_win;
+
+  if (pos >= 0)
+    {
+      lxString dir = filename.substr (0, pos + 1);
+      if (dir.size () == 0)
+        dir = "/";
+      FileName = filename.substr (pos + 1, filename.size () - pos - 1);
+      SetDir (dir);
+    }
+  else
+    {
+      FileName = filename;
+    }
 };
 
 void
