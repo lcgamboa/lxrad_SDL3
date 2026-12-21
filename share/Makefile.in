@@ -1,0 +1,23 @@
+include ../Makefile.Conf
+
+all:
+
+static:
+
+install:
+	${MKDIR} ${datadir}/lxrad_SDL3/icons
+	${CP} -v icons/* ${datadir}/lxrad_SDL3/icons
+	${MKDIR} ${datadir}/lxrad_SDL3/fonts
+	${CP} -v fonts/* ${datadir}/lxrad_SDL3/fonts
+	${CP} -v ../README ../COPYING ../AUTHORS ../ChangeLog ${datadir}/lxrad_SDL3/
+	chmod 644 -R ${datadir}/lxrad_SDL3/*
+	chmod 644 -R ${datadir}/lxrad_SDL3/icons/*
+	chmod 644 -R ${datadir}/lxrad_SDL3/fonts/*
+	chmod 755 ${datadir}/lxrad_SDL3/icons
+	chmod 755 ${datadir}/lxrad_SDL3/fonts
+
+uninstall:
+	${RM} -R ${datadir}/lxrad
+
+clean:
+

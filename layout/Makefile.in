@@ -1,0 +1,26 @@
+include ../Makefile.Conf
+
+FLAGS = $(CFLAGS) -D_SHARE=\"${datadir}/lxrad_SDL3/icons\"
+
+OBJS = playout.o controlsdef.o layout1.o layout2.o layout3.o layout4.o layout5.o layout6.o layout7.o layout8.o layout9.o layout10.o
+
+LINK= -L../lib -llxrad_SDL3 @LIBS@
+SLINK= -static -L../lib -llxrad_SDL3 @LIBS@ 
+
+all: $(OBJS) 
+	$(CC) $(FLAGS) $(OBJS) -olayout_SDL3 $(LINK)
+
+static: $(OBJS)
+	$(CC) $(FLAGS) $(OBJS) -olayout_SDL3 $(SLINK)
+	
+install: all
+	$(CP) -dvf layout_SDL3 ${bindir}
+
+%.o: %.cpp
+	$(CC) -c $(FLAGS) $< 
+
+uninstall:
+	$(RM) ${bindir}/layout_SDL3 
+
+clean:
+	rm -f layout_SDL3 *.o core

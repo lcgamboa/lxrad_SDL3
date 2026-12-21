@@ -1,0 +1,15 @@
+Makefile.Conf
+config.log
+*.lo
+*.so*
+docs/Makefile
+include/Makefile
+layout/Makefile
+lib/Makefile
+share/Makefile
+utils/Makefile
+config.h
+*.d
+*.a
+*.ao
+temp/

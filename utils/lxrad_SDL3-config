@@ -1,0 +1,74 @@
+#!/bin/sh
+
+prefix=/usr
+exec_prefix=${prefix}
+exec_prefix_set=no
+
+usage="\
+Usage: lxrad_SDL3-config [--prefix[=DIR]] [--exec-prefix[=DIR]] [--version] [--cflags] [--libs] [--static-libs]"
+
+if test $# -eq 0; then
+      echo "${usage}" 1>&2
+      exit 1
+fi
+
+while test $# -gt 0; do
+  case "$1" in
+  -*=*) optarg=`echo "$1" | sed 's/[-_a-zA-Z0-9]*=//'` ;;
+  *) optarg= ;;
+  esac
+
+  case $1 in
+    --prefix=*)
+      prefix=$optarg
+      if test $exec_prefix_set = no ; then
+        exec_prefix=$optarg
+      fi
+      ;;
+    --prefix)
+      echo $prefix
+      ;;
+    --exec-prefix=*)
+      exec_prefix=$optarg
+      exec_prefix_set=yes
+      ;;
+    --exec-prefix)
+      echo $exec_prefix
+      ;;
+    --version)
+      echo 0.8
+      ;;
+    --cflags)
+      if test ${prefix}/include != /usr/include ; then
+          # Handle oddities in Win32 path handling (assumes prefix)
+          prefix=`echo ${prefix} | sed 's,^//\([A-Z]\),\1:,'`
+
+          includes=-I${prefix}/include
+      fi
+      echo $includes -I${prefix}/include/lxrad_SDL3/ -Wall -D_LX_SDL3 -I/usr/include/x86_64-linux-gnu -I/usr/include/webp -D_REENTRANT -I/usr/include/fribidi -I/usr/include/libdrm -I/usr/include/libdecor-0 -I/usr/include/harfbuzz -I/usr/include/glib-2.0 -I/usr/lib/x86_64-linux-gnu/glib-2.0/include -I/usr/include/sysprof-6 -pthread -I/usr/include/freetype2 -I/usr/include/libpng16 -D_REENTRANT
+      ;;
+    --cxxflags)
+      if test ${prefix}/include != /usr/include ; then
+          # Handle oddities in Win32 path handling (assumes prefix)
+          prefix=`echo ${prefix} | sed 's,^//\([A-Z]\),\1:,'`
+
+          includes=-I${prefix}/include
+      fi
+      echo $includes -I${prefix}/include/lxrad_SDL3/ -Wall -D_LX_SDL3 -I/usr/include/x86_64-linux-gnu -I/usr/include/webp -D_REENTRANT -I/usr/include/fribidi -I/usr/include/libdrm -I/usr/include/libdecor-0 -I/usr/include/harfbuzz -I/usr/include/glib-2.0 -I/usr/lib/x86_64-linux-gnu/glib-2.0/include -I/usr/include/sysprof-6 -pthread -I/usr/include/freetype2 -I/usr/include/libpng16 -D_REENTRANT
+      ;;
+    --libs|--plugin-libs|--library-libs)
+      libdirs="-L${exec_prefix}/lib "
+      echo $libdirs -llxrad_SDL3 -lopenal -lpthread  -lminizip -lSDL3_image -lSDL3_ttf -lSDL3 
+      ;;
+    --static-libs)
+#    --libs|--static-libs)
+      libdirs="-L${exec_prefix}/lib "
+      echo $libdirs -llxrad_SDL3 -lopenal -lpthread  -lminizip -lSDL3_image -lSDL3_ttf -lSDL3
+      ;;
+    *)
+      echo "${usage}" 1>&2
+      exit 1
+      ;;
+  esac
+  shift
+done

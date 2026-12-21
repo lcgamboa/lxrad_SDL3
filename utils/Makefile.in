@@ -1,0 +1,15 @@
+include ../Makefile.Conf
+
+all:
+
+static:
+
+install:
+	chmod 755 lxrad_SDL3-config
+	${CP} -v lxrad_SDL3-config ${bindir}
+
+uninstall:
+	${RM} ${bindir}/lxrad_SDL3-config
+
+clean:
+
