@@ -29,6 +29,16 @@
 
 #include"third/SDL3_gfx_extra.h"
 
+static int
+CPaintGetScaledFontSize (lxFont & font, float scale)
+{
+ int offset = (font.GetFamily () == 0) ? 2 : 3;
+ int size = (int) lroundf ((font.GetPointSize () + offset) * scale) - offset;
+ if (size < 1)
+  size = 1;
+ return size;
+}
+
 // CPaint________________________________________________________________
 
 CPaint::CPaint(void)
@@ -373,13 +383,13 @@ CPaint::Text(lxString text, int x1, int y1)
  //Render text surface
  //SDL_Color textColor = { 0, 0, 0 }
  SDL_Surface* textSurface = NULL;
- if (Scalex == 1.0)
+ if ((Scalex == 1.0) && (Scaley == 1.0))
   {
    textSurface = TTF_RenderText_Blended (Font.GetTTFFont (), text.c_str (), 0, Pen.GetFgColor ()/*, Pen.GetBGColor ()*/);
   }
  else
   {
-   textSurface = TTF_RenderText_Blended (Application->GetFont (Font.GetPointSize () * Scalex, Font.GetFamily (), Font.GetStyle (), Font.GetWeight ()), text.c_str (), 0, Pen.GetFgColor ()/*, Pen.GetBGColor ()*/);
+   textSurface = TTF_RenderText_Blended (Application->GetFont (CPaintGetScaledFontSize (Font, Scalex), Font.GetFamily (), Font.GetStyle (), Font.GetWeight ()), text.c_str (), 0, Pen.GetFgColor ()/*, Pen.GetBGColor ()*/);
   }
  if (textSurface == NULL)
   {
@@ -398,8 +408,12 @@ CPaint::Text(lxString text, int x1, int y1)
      SDL_FRect DestR;
 
      SDL_GetTextureSize (mTexture, &DestR.w, &DestR.h);
-     DestR.x = (RX + x1) * Scalex;
-     DestR.y = (RY + y1) * Scaley;
+     // Draw at integer pixel positions without filtering.  The glyphs are
+     // already rasterized at the scaled size, so any fractional position makes
+     // linear sampling blur the text.
+     SDL_SetTextureScaleMode (mTexture, SDL_SCALEMODE_NEAREST);
+     DestR.x = roundf ((RX + x1) * Scalex);
+     DestR.y = roundf ((RY + y1) * Scaley);
      SDL_RenderTexture (Win->GetRenderer (), mTexture, NULL, &DestR);
      SDL_DestroyTexture (mTexture);
     }
@@ -610,14 +624,14 @@ CPaint::RotatedText(lxString text, int x, int y, int _angle)
  //Render text surface
  //SDL_Color textColor = { 0, 0, 0 }
  SDL_Surface* textSurface = NULL;
- if (Scalex == 1.0)
+ if ((Scalex == 1.0) && (Scaley == 1.0))
   {
    textSurface = TTF_RenderText_Blended (Font.GetTTFFont (), text.c_str (), 0, Pen.GetFgColor ()/*, Pen.GetBGColor ()*/);
   }
  else
   {
    //FIXME use all parameters
-   textSurface = TTF_RenderText_Blended (Application->GetFont (Font.GetPointSize () * Scalex, Font.GetFamily (), Font.GetStyle (), Font.GetWeight ()), text.c_str (), 0, Pen.GetFgColor ()/*, Pen.GetBGColor ()*/);
+   textSurface = TTF_RenderText_Blended (Application->GetFont (CPaintGetScaledFontSize (Font, Scalex), Font.GetFamily (), Font.GetStyle (), Font.GetWeight ()), text.c_str (), 0, Pen.GetFgColor ()/*, Pen.GetBGColor ()*/);
   }
  if (textSurface == NULL)
   {
@@ -637,8 +651,8 @@ CPaint::RotatedText(lxString text, int x, int y, int _angle)
      SDL_FPoint center;
 
      SDL_GetTextureSize (mTexture, &DestR.w, &DestR.h);
-     DestR.x = RX + x;
-     DestR.y = RY + y;
+     DestR.x = roundf (RX * Scalex + x);
+     DestR.y = roundf (RY * Scaley + y);
 
      center.x = 0;
      center.y = 0;

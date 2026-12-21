@@ -493,10 +493,14 @@ CWindow::Show(void)
         {
          if (Child[i]->GetVisible () && (Child[i] != statusbar))
           {
-           //simulate window resize
-           Child[i]->SetWidth (Child[i]->GetWidth () + 1);
-           Child[i]->SetHeight (Child[i]->GetHeight () + 1);
-
+           //Simulate a window resize
+           uint w = Child[i]->GetWidth ();
+           uint h = Child[i]->GetHeight ();
+           Child[i]->SetWidth (w + 1);
+           Child[i]->SetHeight (h + 1);
+           ((CWindow *) Child[i])->Show ();
+           Child[i]->SetWidth (w);
+           Child[i]->SetHeight (h);
            ((CWindow *) Child[i])->Show ();
           }
         }
