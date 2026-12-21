@@ -182,6 +182,8 @@ CItemMenu::button_press (SDL_Event event)
    
    if(!SubMenu->GetWWindow ())     
      SubMenu->WCreate (Win);
+   CalcRXY ();
+   SubMenu->SetOpenerRect (GetRX (), GetRY (), Width, Height);
    //SubMenu->Show ();
    SubMenu->Draw ();
    SubMenu->ShowExclusive ();

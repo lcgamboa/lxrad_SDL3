@@ -26,8 +26,9 @@
 
 #include"../include/cpmenu.h"
 #include"../include/cmenu.h"
+#include"../include/capplication.h"
 
-//CPMenu----------------------------------------------------------
+// CPMenu----------------------------------------------------------
 
 CPMenu::CPMenu (void)
 {
@@ -39,6 +40,12 @@ CPMenu::CPMenu (void)
   SetHeight (10);
   SetWidth (10);
   NextItemY = 0;
+  MouseEntered = false;
+  HasOpener = false;
+  OpenerX = 0;
+  OpenerY = 0;
+  OpenerW = 0;
+  OpenerH = 0;
   SetClass ("CPMenu");
   SetVisible (false);
   SetOverrideRedirect (true);
@@ -48,6 +55,24 @@ CPMenu::CPMenu (void)
   #ifdef _ONEWIN
   OverWin=true;
   #endif
+}
+
+void
+CPMenu::SetOpenerRect(int x, int y, uint w, uint h)
+{
+  OpenerX = x;
+  OpenerY = y;
+  OpenerW = w;
+  OpenerH = h;
+  HasOpener = true;
+  MouseEntered = false;
+}
+
+void
+CPMenu::ClearOpener(void)
+{
+  HasOpener = false;
+  MouseEntered = false;
 }
 
 int
@@ -175,6 +200,42 @@ CPMenu::SetContext (lxStringList context)
 
 
 //events
+bool
+CPMenu::WEvents(SDL_Event WEvent)
+{
+#ifdef _ONEWIN
+ if ((WEvent.type == SDL_EVENT_MOUSE_MOTION) && (Application->GetModalWindow () == this))
+  {
+   double scale = Application->GetGlobalScale ();
+   int mx = (int) (WEvent.motion.x / scale);
+   int my = (int) (WEvent.motion.y / scale);
+
+   CalcRXY ();
+   bool inside = (mx >= RX) && (mx <= (int) (RX + Width)) &&
+                 (my >= RY) && (my <= (int) (RY + Height));
+
+   if (inside)
+    {
+     MouseEntered = true;
+    }
+   else
+    {
+     bool over_opener = HasOpener && !MouseEntered &&
+                        (mx >= OpenerX) && (mx <= (int) (OpenerX + OpenerW)) &&
+                        (my >= OpenerY) && (my <= (int) (OpenerY + OpenerH));
+     if (!over_opener)
+      {
+       MouseEntered = false;
+       HasOpener = false;
+       on_leave ();
+       return true;
+      }
+    }
+  }
+#endif
+ return CWindow::WEvents (WEvent);
+}
+
 void
 CPMenu::button_press (SDL_Event event)
 {
@@ -187,6 +248,8 @@ CPMenu::button_press (SDL_Event event)
 void
 CPMenu::on_leave (void)
 {
+  MouseEntered = false;
+  HasOpener = false;
   HideExclusive ();
   CWindow::on_leave ();
 };

@@ -34,6 +34,10 @@ class CPMenu:public CWindow
 {
 private:
   bool Press;
+  bool MouseEntered;
+  bool HasOpener;
+  int OpenerX, OpenerY;
+  uint OpenerW, OpenerH;
   lxString MenuItems;	  
   CItemMenu IMenu;
 public:
@@ -41,16 +45,19 @@ public:
   uint NextItemY;
   CPMenu(void);
 //   ~CPMenu (void);
+  void SetOpenerRect(int x, int y, uint w, uint h);
+  void ClearOpener(void);
   void Draw (void);
   int Create (CControl * control);
-  void SetMenuItems (lxString mitens);
+  void SetMenuItems(lxString mitens);
   lxString GetMenuItems (void);
   lxStringList GetContext (void);
-  void SetContext (lxStringList context);
-  void SetText (lxString text);
+  void SetContext(lxStringList context);
+  void SetText(lxString text);
 //events
-  void button_press (SDL_Event event);
-  void on_leave (void);
+  bool WEvents(SDL_Event WEvent);
+  void button_press(SDL_Event event);
+  void on_leave(void);
 };
 
 #endif

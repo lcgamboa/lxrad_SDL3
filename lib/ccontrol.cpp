@@ -1212,6 +1212,7 @@ CControl::button_press(SDL_Event event)
    PopupMenu->SetY (Win->GetY () + y);
 #endif
 
+   PopupMenu->ClearOpener ();
    PopupMenu->Draw ();
    PopupMenu->ShowExclusive ();
 
