@@ -86,6 +86,69 @@ XCreateFontMask (
 
 // CLabel _________________________________________________________________
 
+static void
+SplitTextLines (const lxString & text, lxStringList & lines)
+{
+  const char *ctext = text.c_str ();
+  unsigned int start = 0;
+  unsigned int len = text.size ();
+
+  for (unsigned int i = 0; i <= len; i++)
+    {
+      if ((i == len) || (ctext[i] == '\n'))
+	{
+	  unsigned int end = i;
+	  if ((end > start) && (ctext[end - 1] == '\r'))
+	    end--;
+	  if (end > start)
+	    lines.AddLine (text.substr (start, end - start));
+	  else
+	    lines.AddLine ("");
+	  start = i + 1;
+	}
+    }
+}
+
+static lxString
+FitLineToWidth (lxString line, int maxWidth, CAlign align, TTF_Font *font)
+{
+  int width = 0;
+  bool removeStart = false;
+
+  if (line.size () > 0)
+    TTF_GetStringSize (font, line.c_str (), 0, &width, NULL);
+
+  while ((maxWidth > 0) && ((width >= maxWidth) && (line.size () > 0)))
+    {
+      switch (align)
+	{
+	case CA_RIGHT:
+	  line = strndel (line, 1);
+	  break;
+	case CA_CENTER:
+	  if (removeStart)
+	    {
+	      line = strndel (line, 1);
+	    }
+	  else
+	    {
+	      line = strndel (line, line.size ());
+	    }
+	  removeStart = !removeStart;
+	  break;
+	case CA_LEFT:
+	default:
+	  line = strndel (line, line.size ());
+	  break;
+	};
+      if (line.size () > 0)
+	TTF_GetStringSize (font, line.c_str (), 0, &width, NULL);
+      else
+	width = 0;
+    };
+  return line;
+}
+
 CLabel::CLabel (void)
 {
   CanExecuteEvent = false;
@@ -111,9 +174,10 @@ CLabel::~CLabel (void)
 void
 CLabel::Draw (void)
 {
-  lxStringList tlist;
+  bool multiline;
 
   if((!Visible)||(Paint == NULL))return;
+  multiline = ((Text.length () > 0) && (strchr (Text.c_str (), '\n') != NULL));
   CalcVirtual ();
   SwapVirtual ();
   
@@ -129,13 +193,45 @@ CLabel::Draw (void)
   
   Paint->Pen.SetFgColor (Color);
   Paint->Pen.SetBgColor (Owner->GetColor ());
-  if ((Text.length () > 0)&&(strchr (Text.c_str (), '\n')))
+  if (multiline)
   {
-   tlist.Append (Text);
-   printf ("VText %s\n", VText.c_str ());
+   lxStringList tlist;
+   int lineHeight = GetTextHeight ();
+   int maxWidth = ((int)Width > 10) ? ((int)Width - 10) : (int)Width;
+   int y0;
+
+   if (lineHeight <= 0)
+     lineHeight = 15;
+   SplitTextLines (Text, tlist);
+   y0 = ((int)Height - ((int)tlist.GetLinesCount () * lineHeight)) / 2;
+   if (y0 < 0)
+     y0 = 0;
    for (unsigned int l = 0; l < tlist.GetLinesCount (); l++)
     {
-     Paint->ImgText (0, (l * 15), tlist.GetLine (l));
+     lxString line = FitLineToWidth (tlist.GetLine (l), maxWidth, Align, CFont.GetTTFFont ());
+     int lineWidth = 0;
+     int xo = 0;
+
+     if (line.size () > 0)
+       TTF_GetStringSize (CFont.GetTTFFont (), line.c_str (), 0, &lineWidth, NULL);
+     switch (Align)
+       {
+       case CA_RIGHT:
+	 xo = ((int)Width - lineWidth - 5);
+	 break;
+       case CA_CENTER:
+	 xo = (((int)Width - lineWidth) / 2);
+	 break;
+       case CA_LEFT:
+	 xo = 5;
+	 break;
+       default:
+	 eprint ("Invalid Aligment\n");
+	 exit (0);
+       };
+     if (xo < 0)
+       xo = 0;
+     Paint->ImgText (xo, y0 + ((int)l * lineHeight), line);
     }
   }
   else
@@ -194,6 +290,18 @@ CLabel::CalcVirtual (void)
 {
   if (Win == NULL)
     return;
+
+  if ((Text.length () > 0) && (strchr (Text.c_str (), '\n') != NULL))
+    {
+      VText = Text;
+      TextMaxDisplay = Text.size ();
+      TextPosition = 0;
+      VX = X;
+      VY = Y;
+      VWidth = Width;
+      VHeight = Height;
+      return;
+    }
 
   int TextWidth2=0;
   int xo = 0;
