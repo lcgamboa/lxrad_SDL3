@@ -203,6 +203,9 @@ CWindow::WCreate(CWindow* window)
 
    //Initialize renderer color 
    SDL_SetRenderDrawColor (Renderer, 0xFF, 0xFF, 0xFF, 0xFF);
+#ifdef _ONEWIN
+   UpdatePixmapSize ();
+#endif
   }
  else
   {
@@ -214,7 +217,6 @@ CWindow::WCreate(CWindow* window)
  Paint = &WPaint;
 
  Create (this);
-
 
  on_create ();
 
@@ -289,7 +291,18 @@ CWindow::Draw(void)
   }
  else
   {
+#ifdef _ONEWIN
+   if (Application->GetARootWindow () == this)
+    {
+     if (UpdatePixmapSize ())
+      Redraw++;
+    }
+#endif
    if (Redraw == 0)return;
+#ifdef _ONEWIN
+   if ((Application->GetARootWindow () == this) && (WPixmap != NULL))
+    SDL_SetRenderTarget (Renderer, WPixmap);
+#endif
    Paint->Pen.SetColor (Color);
    SDL_RenderClear (Renderer);
    Paint->InitDraw (this);
@@ -320,15 +333,79 @@ CWindow::GetPixmap(void)
  return WPixmap;
 }
 
+bool
+CWindow::UpdatePixmapSize(void)
+{
+#ifdef _ONEWIN
+ if ((Renderer == NULL) || (Application == NULL) ||
+     (Application->GetARootWindow () != this))
+  return false;
+
+ int w = 0, h = 0;
+ if (!SDL_GetRenderOutputSize (Renderer, &w, &h) || (w <= 0) || (h <= 0))
+  return false;
+
+ bool changed = false;
+ if ((Width != (uint) w) || (Height != (uint) h))
+  {
+   Width = w;
+   Height = h;
+   changed = true;
+  }
+
+ float ow = 0, oh = 0;
+ if (WPixmap != NULL)
+  {
+   SDL_GetTextureSize (WPixmap, &ow, &oh);
+   if (((int) ow == w) && ((int) oh == h))
+    return changed;
+  }
+
+ SDL_Texture * old = WPixmap;
+ SDL_Texture * old_target = SDL_GetRenderTarget (Renderer);
+ if ((old != NULL) && (old_target == old))
+  SDL_SetRenderTarget (Renderer, NULL);
+
+ WPixmap = SDL_CreateTexture (Renderer, SDL_PIXELFORMAT_RGBA8888,
+                              SDL_TEXTUREACCESS_TARGET, w, h);
+ if (WPixmap == NULL)
+  {
+   printf ("Buffer texture could not be created! SDL Error: %s\n", SDL_GetError ());
+   WPixmap = old;
+   if ((old_target != NULL) && (old_target != old))
+    SDL_SetRenderTarget (Renderer, old_target);
+   return changed;
+  }
+
+ SDL_SetRenderTarget (Renderer, WPixmap);
+ SDL_SetRenderDrawColor (Renderer, 0, 0, 0, 0xFF);
+ SDL_RenderClear (Renderer);
+ if (old != NULL)
+  {
+   SDL_FRect dst = {0, 0, ow, oh};
+   SDL_RenderTexture (Renderer, old, NULL, &dst);
+   SDL_DestroyTexture (old);
+  }
+
+ if ((old_target != NULL) && (old_target != old) && (old_target != WPixmap))
+  SDL_SetRenderTarget (Renderer, old_target);
+ else
+  SDL_SetRenderTarget (Renderer, NULL);
+
+ return true;
+#else
+ return false;
+#endif
+}
+
 void
 CWindow::DestroyPixmap(void) {
- /*
- if ((WPixmap != 0)&&(WPixmap != WWindow))
- {
-   XFreePixmap (ADisplay , WPixmap);
-   WPixmap=0;
+ if (WPixmap)
+  {
+   SDL_DestroyTexture (WPixmap);
+   WPixmap = NULL;
+  }
  }
-  */ }
 
 void
 CWindow::CreatePixmap(bool draw) {
@@ -535,6 +612,17 @@ CWindow::Update(void)
     {
      mw->Draw ();
     }
+   if (Application->GetARootWindow () == this)
+    {
+     if (UpdatePixmapSize ())
+      Redraw++;
+     if (WPixmap != NULL)
+      {
+       SDL_SetRenderTarget (Renderer, NULL);
+       SDL_RenderClear (Renderer);
+       SDL_RenderTexture (Renderer, WPixmap, NULL, NULL);
+      }
+    }
 #endif  
    SDL_RenderPresent (Renderer);
   }
@@ -661,6 +749,16 @@ CWindow::WEvents(SDL_Event WEvent)
    emscripten_get_element_css_size ("#canvas", &width, &height);
    emscripten_set_canvas_element_size ("#canvas", int(width), int(height));
 #endif
+   {
+    CWindow * root = Application->GetARootWindow ();
+    if ((root != NULL) && (root != this))
+     {
+      if (root->UpdatePixmapSize ())
+       root->SetRedraw ();
+     }
+    else if ((root == this) && UpdatePixmapSize ())
+     SetRedraw ();
+   }
 #endif
    on_show ();
    SetRedraw ();
@@ -680,6 +778,18 @@ CWindow::WEvents(SDL_Event WEvent)
    emscripten_get_element_css_size ("#canvas", &width, &height);
    emscripten_set_canvas_element_size ("#canvas", int(width), int(height));
 #endif
+   {
+    CWindow * root = Application->GetARootWindow ();
+    if ((root != NULL) && (root != this))
+     {
+      if (root->UpdatePixmapSize ())
+       root->SetRedraw ();
+     }
+    else if ((root == this) && UpdatePixmapSize ())
+     SetRedraw ();
+   }
+   SetRedraw ();
+   Draw ();
 #endif
    ret = 1;
    break;

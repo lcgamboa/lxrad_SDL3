@@ -59,6 +59,7 @@ protected:
   bool CanExitExclusive;
   void CreatePixmap(bool draw=false);
   void DestroyPixmap(void);
+  bool UpdatePixmapSize(void);
   bool PixmapBuffer;
   bool OverWin;
   int Redraw;

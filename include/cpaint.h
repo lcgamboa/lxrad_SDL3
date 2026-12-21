@@ -56,6 +56,7 @@ public:
   void SetDoCalcRXY(bool docalcrxy); 
   void SetDrawIn(SDL_Texture* drawin);
   void SetDrawOut(SDL_Texture* drawout);
+  SDL_Texture* GetDrawTarget(void);
   void InitDraw (CControl * control);
   void DrawControl (CControl * control);
   void Create (CControl * control);

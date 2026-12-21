@@ -63,6 +63,22 @@ CPaint::SetDrawOut(SDL_Texture* drawout)
  DrawOut = drawout;
 }
 
+SDL_Texture*
+CPaint::GetDrawTarget(void)
+{
+ if (DrawIn != NULL)
+  return DrawIn;
+#ifdef _ONEWIN
+ if ((Win != NULL) && (Application != NULL))
+  {
+   CWindow * root = Application->GetARootWindow ();
+   if ((root != NULL) && (root->GetRenderer () == Win->GetRenderer ()))
+    return root->GetPixmap ();
+  }
+#endif
+ return NULL;
+}
+
 CPaint::~CPaint(void) { }
 
 void
@@ -218,7 +234,7 @@ CPaint::Line(int x1, int y1, int x2, int y2)
    SDL_Texture* line = SDL_CreateTexture (Win->GetRenderer (), SDL_PIXELFORMAT_RGBA8888, SDL_TEXTUREACCESS_TARGET, m, LineWidth);
    SDL_SetRenderTarget (Win->GetRenderer (), line);
    SDL_RenderClear (Win->GetRenderer ());
-   SDL_SetRenderTarget (Win->GetRenderer (), DrawIn);
+   SDL_SetRenderTarget (Win->GetRenderer (), GetDrawTarget ());
 
    DestR.w = m + LineWidth / 2;
    DestR.h = LineWidth;
@@ -493,7 +509,7 @@ CPaint::Init(void)
  Scalex = Application->GetGlobalScale ();
  Scaley = Application->GetGlobalScale ();
  DrawOut = SDL_GetRenderTarget (Win->GetRenderer ());
- SDL_SetRenderTarget (Win->GetRenderer (), DrawIn);
+ SDL_SetRenderTarget (Win->GetRenderer (), GetDrawTarget ());
 
  orientation = 0;
  //printf("%s Init render=%p last=%p\n", Win->GetName ().c_str (), DrawIn, DrawOut);
@@ -505,7 +521,7 @@ CPaint::Init(float sx, float sy, int _orientation)
  Scalex = sx * Application->GetGlobalScale ();
  Scaley = sy * Application->GetGlobalScale ();
  DrawOut = SDL_GetRenderTarget (Win->GetRenderer ());
- SDL_SetRenderTarget (Win->GetRenderer (), DrawIn);
+ SDL_SetRenderTarget (Win->GetRenderer (), GetDrawTarget ());
 
  orientation = _orientation;
  //printf("%s Init render=%p last=%p\n",Win->GetName ().c_str () ,  DrawIn, DrawOut);
@@ -642,7 +658,7 @@ CPaint::SetBitmap(lxBitmap* bitmap, double xs, double ys)
  SDL_FRect DestR;
 
  SDL_Texture* back = SDL_GetRenderTarget (Win->GetRenderer ());
- SDL_SetRenderTarget (Win->GetRenderer (), DrawIn);
+ SDL_SetRenderTarget (Win->GetRenderer (), GetDrawTarget ());
 
  DestR.x = 0;
  DestR.y = 0;
