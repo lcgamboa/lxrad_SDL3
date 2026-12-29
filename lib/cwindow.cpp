@@ -639,7 +639,7 @@ CWindow::Update(void)
   {
 #ifdef _ONEWIN   
    CWindow * mw = Application->GetModalWindow ();
-   if (mw)
+   if (mw && mw != this)
     {
      mw->Draw ();
     }

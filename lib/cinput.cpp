@@ -34,6 +34,9 @@ CInput::CInput (void)
 {
   Return = false;
   SetClass ("CInput");
+#ifdef _ONEWIN
+  OverWin = true;
+#endif
   SetX (310);
   SetY (240);
   SetWidth (285);
@@ -89,6 +92,10 @@ Input (lxString label, lxString & str)
   winput.Draw (); 
   winput.ShowExclusive ();
   //winput->SetCanDestroy (true);
+  while (winput.GetCanExitExclusive ())
+    {
+      Application->ProcessEvents ();
+    }
   ret = winput.Return;
   if (ret)
     str = winput.edit1.GetText ();
@@ -125,6 +132,10 @@ Input_sz (lxString label, lxString & str, int Width, int Height)
   winput.Draw ();
   winput.ShowExclusive ();
   //winput->SetCanDestroy (true);
+  while (winput.GetCanExitExclusive ())
+    {
+      Application->ProcessEvents ();
+    }
   ret = winput.Return;
   if (ret)
     str = winput.edit1.GetText ();

@@ -435,6 +435,12 @@ CApplication::ProcessEvents(void)
    //application quit requested (for example by the platform or a signal)
    if (AEvent.type == SDL_EVENT_QUIT)
     {
+     // Do not tear down the application while a modal dialog is processing
+     // its own nested event loop (e.g. save confirmation on window close).
+     if (MWindow)
+      {
+       return false;
+      }
      if (AWindowCount >= 0)
       ADestroyWindow (AWindowList[0]);
      return true;

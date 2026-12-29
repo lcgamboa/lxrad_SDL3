@@ -34,6 +34,9 @@ CDialog::CDialog (void)
 {
   Return = false;
   SetClass ("CDialog");
+#ifdef _ONEWIN
+  OverWin = true;
+#endif
   SetX (320);
   SetY (240);
   SetWidth (285);
@@ -84,10 +87,10 @@ Dialog (lxString label)
   winput.Draw ();
   winput.ShowExclusive ();
   //winput.SetCanDestroy (true);
-  //while(winput.GetCanExitExclusive ())
-  //{
-  //  Application->ProcessEvents ();
-  //}
+  while (winput.GetCanExitExclusive ())
+    {
+      Application->ProcessEvents ();
+    }
   ret = winput.Return;
   return ret;
 }
@@ -121,10 +124,10 @@ Dialog_sz (lxString label, int Width, int Height)
   winput.Draw ();
   winput.ShowExclusive ();
   //winput->SetCanDestroy (true);
-  //while(winput.GetCanExitExclusive ())
-  //{
-  //  Application.ProcessEvents ();
-  //}
+  while (winput.GetCanExitExclusive ())
+    {
+      Application->ProcessEvents ();
+    }
   ret = winput.Return;
   return ret;
 }

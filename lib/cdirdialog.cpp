@@ -38,6 +38,9 @@ CDirDialog::CDirDialog (void)
  CanFocus = false;
  CanExecuteEvent = false;
  SetClass ("CDirDialog");
+#ifdef _ONEWIN
+ OverWin = true;
+#endif
  CanVisible = false;
  SetVisible (false, false);
  SetCanExecuteEvent (false);
@@ -205,6 +208,10 @@ CDirDialog::Run (void)
    Application->ACreateWindow (this);
   }
  ShowExclusive ();
+ while (GetCanExitExclusive ())
+  {
+   Application->ProcessEvents ();
+  }
  SetFileName (edit1.GetText ());
  WDestroy ();
 
