@@ -8,16 +8,33 @@ AC_CONFIG_HEADER([config.h])
 # Checks for programs.
 AC_PROG_CC()
 AC_PROG_CXX()
-AC_PATH_PROG([PKG_CONFIG], [pkg-config], [no])
-if test "x$PKG_CONFIG" = "xno"; then
-  AC_MSG_ERROR([pkg-config Not Found!])
-fi
 
-SDL3_PACKAGES="sdl3 sdl3-image sdl3-ttf"
-CFLAGS="-Wall -D_LX_SDL3 `$PKG_CONFIG --cflags $SDL3_PACKAGES`"
-LIBS="`$PKG_CONFIG --libs $SDL3_PACKAGES`"
-if test -z "$LIBS"; then
-  AC_MSG_ERROR([SDL3 development files Not Found! Install libsdl3-dev, libsdl3-image-dev and libsdl3-ttf-dev.])
+AC_MSG_CHECKING([whether the compiler targets Emscripten])
+AC_COMPILE_IFELSE([AC_LANG_PROGRAM([[
+#ifndef __EMSCRIPTEN__
+#error not Emscripten
+#endif
+]], [[]])],
+  [emscripten=yes],
+  [emscripten=no])
+AC_MSG_RESULT([$emscripten])
+
+if test "x$emscripten" = "xyes"; then
+  AC_MSG_NOTICE([Emscripten target detected; using SDL3 and SDL3_ttf ports])
+  CFLAGS="-Wall -D_LX_SDL3 -sUSE_SDL=3 -sUSE_SDL_TTF=3"
+  LIBS="-lSDL3_ttf -lSDL3"
+else
+  AC_PATH_PROG([PKG_CONFIG], [pkg-config], [no])
+  if test "x$PKG_CONFIG" = "xno"; then
+    AC_MSG_ERROR([pkg-config Not Found!])
+  fi
+
+  SDL3_PACKAGES="sdl3 sdl3-image sdl3-ttf"
+  CFLAGS="-Wall -D_LX_SDL3 `$PKG_CONFIG --cflags $SDL3_PACKAGES`"
+  LIBS="`$PKG_CONFIG --libs $SDL3_PACKAGES`"
+  if test -z "$LIBS"; then
+    AC_MSG_ERROR([SDL3 development files Not Found! Install libsdl3-dev, libsdl3-image-dev and libsdl3-ttf-dev.])
+  fi
 fi
 
 # Checks for libraries.
@@ -28,12 +45,14 @@ _ACEOF
 ,
 AC_MSG_ERROR([SDL3 Not Found!]))
 
+if test "x$emscripten" != "xyes"; then
 AC_CHECK_LIB([SDL3_image], [IMG_Load],
 cat >>confdefs.h <<_ACEOF
 #define HAVE_LIBSDL3_IMAGE 1
 _ACEOF
 ,
 AC_MSG_ERROR([SDL3 image Not Found!]))
+fi
 
 AC_CHECK_LIB([SDL3_ttf], [TTF_Init],
 cat >>confdefs.h <<_ACEOF
@@ -42,6 +61,9 @@ _ACEOF
 ,
 AC_MSG_ERROR([SDL3 ttf Not Found!]))
 
+if test "x$emscripten" = "xyes"; then
+  AC_MSG_NOTICE([Skipping SDL3_image, minizip, pthread and OpenAL checks for Emscripten])
+else
 AC_CHECK_LIB([minizip], [zipOpen],
 cat >>confdefs.h <<_ACEOF
 #define HAVE_LIBMINIZIP 1
@@ -64,6 +86,7 @@ cat >>confdefs.h <<_ACEOF
 _ACEOF
 LIBS="-lopenal $LIBS",
 AC_MSG_WARN([libopenal Not Found!]))
+fi
 
 # Checks for header files.
 AC_PATH_X

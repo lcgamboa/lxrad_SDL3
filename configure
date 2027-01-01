@@ -587,7 +587,7 @@ MAKEFLAGS=
 
 # Identity of this package.
 PACKAGE_NAME='lxrad_SDL3'
-PACKAGE_TARNAME='lxrad_SDL3'
+PACKAGE_TARNAME='lxrad_sdl3'
 PACKAGE_VERSION='0.7'
 PACKAGE_STRING='lxrad_SDL3 0.7'
 PACKAGE_BUGREPORT='lcgamboa@yahoo.com'
@@ -1314,7 +1314,7 @@ Fine tuning of the installation directories:
   --infodir=DIR           info documentation [DATAROOTDIR/info]
   --localedir=DIR         locale-dependent data [DATAROOTDIR/locale]
   --mandir=DIR            man documentation [DATAROOTDIR/man]
-  --docdir=DIR            documentation root [DATAROOTDIR/doc/lxrad_SDL3]
+  --docdir=DIR            documentation root [DATAROOTDIR/doc/lxrad_sdl3]
   --htmldir=DIR           html documentation [DOCDIR]
   --dvidir=DIR            dvi documentation [DOCDIR]
   --pdfdir=DIR            pdf documentation [DOCDIR]
@@ -4105,7 +4105,43 @@ ac_compile='$CC -c $CFLAGS $CPPFLAGS conftest.$ac_ext >&5'
 ac_link='$CC -o conftest$ac_exeext $CFLAGS $CPPFLAGS $LDFLAGS conftest.$ac_ext $LIBS >&5'
 ac_compiler_gnu=$ac_cv_c_compiler_gnu
 
-# Extract the first word of "pkg-config", so it can be a program name with args.
+
+{ printf '%s\n' "$as_me:${as_lineno-$LINENO}: checking whether the compiler targets Emscripten" >&5
+printf %s "checking whether the compiler targets Emscripten... " >&6; }
+
+cat confdefs.h - <<_ACEOF >conftest.$ac_ext
+/* end confdefs.h.  */
+
+#ifndef __EMSCRIPTEN__
+#error not Emscripten
+#endif
+
+int
+main (void)
+{
+
+  ;
+  return 0;
+}
+_ACEOF
+if ac_fn_c_try_compile "$LINENO"
+then :
+  emscripten=yes
+else case e in #(
+  e) emscripten=no ;;
+esac
+fi
+rm -f core conftest.err conftest.$ac_objext conftest.beam conftest.$ac_ext
+{ printf '%s\n' "$as_me:${as_lineno-$LINENO}: result: $emscripten" >&5
+printf '%s\n' "$emscripten" >&6; }
+
+if test "x$emscripten" = "xyes"; then
+  { printf '%s\n' "$as_me:${as_lineno-$LINENO}: Emscripten target detected; using SDL3 and SDL3_ttf ports" >&5
+printf '%s\n' "$as_me: Emscripten target detected; using SDL3 and SDL3_ttf ports" >&6;}
+  CFLAGS="-Wall -D_LX_SDL3 -sUSE_SDL=3 -sUSE_SDL_TTF=3"
+  LIBS="-lSDL3_ttf -lSDL3"
+else
+  # Extract the first word of "pkg-config", so it can be a program name with args.
 set dummy pkg-config; ac_word=$2
 { printf '%s\n' "$as_me:${as_lineno-$LINENO}: checking for $ac_word" >&5
 printf %s "checking for $ac_word... " >&6; }
@@ -4152,19 +4188,19 @@ printf '%s\n' "no" >&6; }
 fi
 
 
-if test "x$PKG_CONFIG" = "xno"; then
-  as_fn_error $? "pkg-config Not Found!" "$LINENO" 5
-fi
+  if test "x$PKG_CONFIG" = "xno"; then
+    as_fn_error $? "pkg-config Not Found!" "$LINENO" 5
+  fi
 
-SDL3_PACKAGES="sdl3 sdl3-image sdl3-ttf"
-CFLAGS="-Wall -D_LX_SDL3 `$PKG_CONFIG --cflags $SDL3_PACKAGES`"
-LIBS="`$PKG_CONFIG --libs $SDL3_PACKAGES`"
-if test -z "$LIBS"; then
-  as_fn_error $? "SDL3 development files Not Found! Install libsdl3-dev, libsdl3-image-dev and libsdl3-ttf-dev." "$LINENO" 5
+  SDL3_PACKAGES="sdl3 sdl3-image sdl3-ttf"
+  CFLAGS="-Wall -D_LX_SDL3 `$PKG_CONFIG --cflags $SDL3_PACKAGES`"
+  LIBS="`$PKG_CONFIG --libs $SDL3_PACKAGES`"
+  if test -z "$LIBS"; then
+    as_fn_error $? "SDL3 development files Not Found! Install libsdl3-dev, libsdl3-image-dev and libsdl3-ttf-dev." "$LINENO" 5
+  fi
 fi
 
 # Checks for libraries.
-
 { printf '%s\n' "$as_me:${as_lineno-$LINENO}: checking for SDL_CreateWindow in -lSDL3" >&5
 printf %s "checking for SDL_CreateWindow in -lSDL3... " >&6; }
 if test ${ac_cv_lib_SDL3_SDL_CreateWindow+y}
@@ -4220,6 +4256,7 @@ esac
 fi
 
 
+if test "x$emscripten" != "xyes"; then
 { printf '%s\n' "$as_me:${as_lineno-$LINENO}: checking for IMG_Load in -lSDL3_image" >&5
 printf %s "checking for IMG_Load in -lSDL3_image... " >&6; }
 if test ${ac_cv_lib_SDL3_image_IMG_Load+y}
@@ -4274,6 +4311,7 @@ else case e in #(
 esac
 fi
 
+fi
 
 { printf '%s\n' "$as_me:${as_lineno-$LINENO}: checking for TTF_Init in -lSDL3_ttf" >&5
 printf %s "checking for TTF_Init in -lSDL3_ttf... " >&6; }
@@ -4330,6 +4368,10 @@ esac
 fi
 
 
+if test "x$emscripten" = "xyes"; then
+  { printf '%s\n' "$as_me:${as_lineno-$LINENO}: Skipping SDL3_image, minizip, pthread and OpenAL checks for Emscripten" >&5
+printf '%s\n' "$as_me: Skipping SDL3_image, minizip, pthread and OpenAL checks for Emscripten" >&6;}
+else
 { printf '%s\n' "$as_me:${as_lineno-$LINENO}: checking for zipOpen in -lminizip" >&5
 printf %s "checking for zipOpen in -lminizip... " >&6; }
 if test ${ac_cv_lib_minizip_zipOpen+y}
@@ -4498,6 +4540,7 @@ printf '%s\n' "$as_me: WARNING: libopenal Not Found!" >&2;} ;;
 esac
 fi
 
+fi
 
 # Checks for header files.
 ac_ext=c
