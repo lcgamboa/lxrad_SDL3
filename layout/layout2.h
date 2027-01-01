@@ -8,7 +8,7 @@ class CWindow2:public CWindow
 public:
   virtual bool WEvents (XEvent WEvent);
   lxString getalign (CAlign align);
-  CControl *NewControl (lxString cclass, uint x, uint y);
+  CControl *NewControl (lxString cclass, unsigned int x, unsigned int y);
   lxString WriteEvents (lxString name, lxString event);
   lxString WriteControlEvents (lxString name, lxString event);
   lxStringList linesbak;
@@ -20,15 +20,15 @@ public:
   bool LoadProject (lxString dirname, lxString filename);
   void ListPropierties (CControl * control);
   void SCreateChild(CControl * control);
-  void GKeyboardPress (CControl * control, uint key, uint x, uint y,
-		       uint mask);
-  void Window2MouseButtonClick (CControl * control, uint button, uint x,
-				uint y, uint state);
-  void GMouseButtonPress (CControl * control, uint button, uint x, uint y,
-			  uint state);
-  void GMouseButtonRelease (CControl * control, uint button, uint x, uint y,
-			    uint state);
-  void GMouseMove (CControl * control, uint x, uint y);
+  void GKeyboardPress (CControl * control, unsigned int key, unsigned int x, unsigned int y,
+		       unsigned int mask);
+  void Window2MouseButtonClick (CControl * control, unsigned int button, unsigned int x,
+				unsigned int y, unsigned int state);
+  void GMouseButtonPress (CControl * control, unsigned int button, unsigned int x, unsigned int y,
+			  unsigned int state);
+  void GMouseButtonRelease (CControl * control, unsigned int button, unsigned int x, unsigned int y,
+			    unsigned int state);
+  void GMouseMove (CControl * control, unsigned int x, unsigned int y);
   
     CWindow2 (void);
    ~CWindow2 (void);

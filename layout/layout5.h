@@ -22,12 +22,12 @@ class CWindow5:public CWindow
   CFileDialog fdialog1;
   /*#Events*/
   void _OnCreate(CControl * control);
-  void checkbox1_MouseButtonPress(CControl * control, uint button, uint x, uint y,uint state);
-  void checkbox2_MouseButtonPress(CControl * control, uint button, uint x, uint y,uint state);
-  void button1_MouseButtonClick(CControl * control, uint button, uint x, uint y,uint state);
-  void button2_MouseButtonClick(CControl * control, uint button, uint x, uint y,uint state);
-  void button3_MouseButtonClick(CControl * control, uint button, uint x, uint y,uint state);
-  void button4_MouseButtonClick(CControl * control, uint button, uint x, uint y,uint state);
+  void checkbox1_MouseButtonPress(CControl * control, unsigned int button, unsigned int x, unsigned int y,unsigned int state);
+  void checkbox2_MouseButtonPress(CControl * control, unsigned int button, unsigned int x, unsigned int y,unsigned int state);
+  void button1_MouseButtonClick(CControl * control, unsigned int button, unsigned int x, unsigned int y,unsigned int state);
+  void button2_MouseButtonClick(CControl * control, unsigned int button, unsigned int x, unsigned int y,unsigned int state);
+  void button3_MouseButtonClick(CControl * control, unsigned int button, unsigned int x, unsigned int y,unsigned int state);
+  void button4_MouseButtonClick(CControl * control, unsigned int button, unsigned int x, unsigned int y,unsigned int state);
   /*#Others*/
   CWindow5(void);
 };

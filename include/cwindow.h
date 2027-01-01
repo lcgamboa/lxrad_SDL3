@@ -44,7 +44,7 @@ private:
 protected:
   bool ORedirect;  
   SDL_Texture* WPixmap;
-  uint PWidth,PHeight;
+  unsigned int PWidth,PHeight;
   lxString Title;
   unsigned int XMouse, YMouse;
   CControl *ControlOnFocus;
@@ -101,12 +101,12 @@ public:
   void SetSaveUnder (bool saveunder);
   virtual void SetX (int x);
   virtual void SetY (int y);
-  virtual void SetWidth (uint width);
-  virtual void SetHeight (uint height);
-  void SetXMouse (uint x);
-  uint GetXMouse (void);
-  void SetYMouse (uint y);
-  uint GetYMouse (void);
+  virtual void SetWidth (unsigned int width);
+  virtual void SetHeight (unsigned int height);
+  void SetXMouse (unsigned int x);
+  unsigned int GetXMouse (void);
+  void SetYMouse (unsigned int y);
+  unsigned int GetYMouse (void);
   void SetTitle (const lxString & title);
   lxString GetTitle (void);
   CControl *GetControlOnFocus (void);
@@ -121,8 +121,8 @@ public:
   int  GetRedraw(void);
   int GetClientHeight (void);
   int GetClientWidth (void);
-  void SetClientHeight (uint h);
-  void SetClientWidth (uint w);
+  void SetClientHeight (unsigned int h);
+  void SetClientWidth (unsigned int w);
   //operator
   void *operator new (size_t sz);
   void operator delete(void* p);

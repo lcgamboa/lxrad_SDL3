@@ -127,7 +127,7 @@ CFileDialog::DestroyChilds (void)
 };
 
 void
-CFileDialog::ButtonRelease1 (CControl * control, const uint button, const uint x, const uint y, const uint state)
+CFileDialog::ButtonRelease1 (CControl * control, const unsigned int button, const unsigned int x, const unsigned int y, const unsigned int state)
 {
   HideExclusive ();
   Result = true;
@@ -139,8 +139,8 @@ CFileDialog::ButtonRelease1 (CControl * control, const uint button, const uint x
 };
 
 void
-CFileDialog::ButtonRelease2 (CControl * control, const uint button, const uint x, const uint y,
-			     const uint state)
+CFileDialog::ButtonRelease2 (CControl * control, const unsigned int button, const unsigned int x, const unsigned int y,
+			     const unsigned int state)
 {
   HideExclusive ();
   Result = false;
@@ -152,8 +152,8 @@ CFileDialog::ButtonRelease2 (CControl * control, const uint button, const uint x
 };
 
 void
-CFileDialog::ButtonRelease3 (CControl * control, const uint button, const uint x, const uint y,
-			     const uint state)
+CFileDialog::ButtonRelease3 (CControl * control, const unsigned int button, const unsigned int x, const unsigned int y,
+			     const unsigned int state)
 {
   lxString texto = "untitled";
   if (Input ("Dir Name:", texto))
@@ -165,8 +165,8 @@ CFileDialog::ButtonRelease3 (CControl * control, const uint button, const uint x
 };
 
 void
-CFileDialog::ButtonRelease4 (CControl * control,const  uint button,const  uint x,const uint y,
-			     const uint state)
+CFileDialog::ButtonRelease4 (CControl * control,const  unsigned int button,const  unsigned int x,const unsigned int y,
+			     const unsigned int state)
 {
   if (Dialog ("Remove " + edit1.GetText () + " ?"))
     if (unlink (edit1.GetText ().c_str ()) != 0)
@@ -276,7 +276,7 @@ CFileDialog::SetContext (lxStringList context)
   Erase ();
   CControl::SetContext (context);
   /*
-  for (uint i = 0; i < context.GetLinesCount (); i++)
+  for (unsigned int i = 0; i < context.GetLinesCount (); i++)
     {
       lxString line = Context.GetLine (i);
       lxString arg;

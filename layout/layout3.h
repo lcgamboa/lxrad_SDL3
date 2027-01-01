@@ -9,7 +9,7 @@ public:
   CFileDialog dialog1;		
   CWindow3 (void);
   void editfocusout (CControl * control);
-  void FileMouseButtonRelease (CControl * control, uint button, uint x, uint y,uint state);
+  void FileMouseButtonRelease (CControl * control, unsigned int button, unsigned int x, unsigned int y,unsigned int state);
 };
 
 extern CWindow3 Window3;

@@ -373,7 +373,7 @@ CWindow::UpdatePixmapSize(void)
   return false;
 
  bool changed = false;
- if ((Width != (uint) w) || (Height != (uint) h))
+ if ((Width != (unsigned int) w) || (Height != (unsigned int) h))
   {
    Width = w;
    Height = h;
@@ -521,8 +521,8 @@ CWindow::Show(void)
          if (Child[i]->GetVisible () && (Child[i] != statusbar))
           {
            //Simulate a window resize
-           uint w = Child[i]->GetWidth ();
-           uint h = Child[i]->GetHeight ();
+           unsigned int w = Child[i]->GetWidth ();
+           unsigned int h = Child[i]->GetHeight ();
            Child[i]->SetWidth (w + 1);
            Child[i]->SetHeight (h + 1);
            ((CWindow *) Child[i])->Show ();
@@ -718,7 +718,7 @@ CWindow::SetSaveUnder(bool saveunder) { }
 /*
 bool predicate (Display *display,XEvent *event,XPointer arg)
 {
-  if((event->type == Expose)&&(event->xexpose.window == *((uint*)arg)))
+  if((event->type == Expose)&&(event->xexpose.window == *((unsigned int*)arg)))
     return 1;
   else
     return 0;
@@ -1072,7 +1072,7 @@ CWindow::SetContext(lxStringList context)
 {
  lxString name, type, value;
  CControl::SetContext (context);
- for (uint i = 0; i < context.GetLinesCount (); i++)
+ for (unsigned int i = 0; i < context.GetLinesCount (); i++)
   {
    xml_in (Context.GetLine (i), name, type, value);
    if (name.compare (lxT ("Title")) == 0)
@@ -1176,24 +1176,24 @@ CWindow::GetCanDestroy(void)
 }
 
 void
-CWindow::SetXMouse(uint x)
+CWindow::SetXMouse(unsigned int x)
 {
  XMouse = x;
 }
 
-uint
+unsigned int
 CWindow::GetXMouse(void)
 {
  return XMouse;
 }
 
 void
-CWindow::SetYMouse(uint y)
+CWindow::SetYMouse(unsigned int y)
 {
  YMouse = y;
 }
 
-uint
+unsigned int
 CWindow::GetYMouse(void)
 {
  return YMouse;
@@ -1274,7 +1274,7 @@ CWindow::SetY(int y)
 }
 
 void
-CWindow::SetWidth(uint width)
+CWindow::SetWidth(unsigned int width)
 {
  CControl::SetWidth (width);
  if ((WWindow)&&(!OverWin))
@@ -1284,7 +1284,7 @@ CWindow::SetWidth(uint width)
 }
 
 void
-CWindow::SetHeight(uint height)
+CWindow::SetHeight(unsigned int height)
 {
  CControl::SetHeight (height);
  if ((WWindow)&&(!OverWin))
@@ -1309,7 +1309,7 @@ CWindow::GetClientHeight(void)
 }
 
 void
-CWindow::SetClientWidth(uint width)
+CWindow::SetClientWidth(unsigned int width)
 {
  CControl::SetWidth (width);
  if ((WWindow)&&(!OverWin))
@@ -1319,7 +1319,7 @@ CWindow::SetClientWidth(uint width)
 }
 
 void
-CWindow::SetClientHeight(uint height)
+CWindow::SetClientHeight(unsigned int height)
 {
  if(HasMenu)
     height += 50; 

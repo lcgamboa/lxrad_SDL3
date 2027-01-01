@@ -46,7 +46,7 @@ public:
   CComboDialog (void);
   //events
   void listchange1 (CList * list);
-  void buttonpress1 (CControl * control, uint button, uint x, uint y,uint state);
+  void buttonpress1 (CControl * control, unsigned int button, unsigned int x, unsigned int y,unsigned int state);
 };
 
 #endif

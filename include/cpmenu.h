@@ -37,16 +37,16 @@ private:
   bool MouseEntered;
   bool HasOpener;
   int OpenerX, OpenerY;
-  uint OpenerW, OpenerH;
+  unsigned int OpenerW, OpenerH;
   CControl *OpenerControl;
   lxString MenuItems;	  
   CItemMenu IMenu;
 public:
-  uint NextItemX;
-  uint NextItemY;
+  unsigned int NextItemX;
+  unsigned int NextItemY;
   CPMenu(void);
 //   ~CPMenu (void);
-  void SetOpenerRect(int x, int y, uint w, uint h);
+  void SetOpenerRect(int x, int y, unsigned int w, unsigned int h);
   void SetOpenerControl(CControl *opener);
   void ClearOpener(void);
   void ResetItems(void);

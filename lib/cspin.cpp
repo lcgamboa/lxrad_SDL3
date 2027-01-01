@@ -186,7 +186,7 @@ CSpin::SetContext (lxStringList context)
   lxString name, type, value;
 
   CControl::SetContext (context);
-  for (uint i = 0; i < context.GetLinesCount (); i++)
+  for (unsigned int i = 0; i < context.GetLinesCount (); i++)
     {
       xml_in (Context.GetLine (i), name, type, value);
       if (name.compare (lxT("Value")) == 0)
@@ -299,7 +299,7 @@ CSpin::StepValue (int direction)
 }
 
 void
-CSpin::EditKeyPress (CControl * control, const uint key, const uint hk, uint mask)
+CSpin::EditKeyPress (CControl * control, const unsigned int key, const unsigned int hk, unsigned int mask)
 {
   switch ((SDL_Keycode)key)
     {
@@ -337,13 +337,13 @@ CSpin::EditFocusOut (CControl * control)
 }
 
 void
-CSpin::TButtonPress1 (CControl * control, uint button, uint x, uint y, uint state)
+CSpin::TButtonPress1 (CControl * control, unsigned int button, unsigned int x, unsigned int y, unsigned int state)
 {
   StepValue (1);
 };
 
 void
-CSpin::TButtonPress2 (CControl * control, uint button, uint x, uint y, uint state)
+CSpin::TButtonPress2 (CControl * control, unsigned int button, unsigned int x, unsigned int y, unsigned int state)
 {
   StepValue (-1);
 };

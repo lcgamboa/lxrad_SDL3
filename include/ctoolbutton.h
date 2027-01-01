@@ -45,8 +45,8 @@ public:
   void SetImgData(const char** data);
   void SetImgFileName(lxString filename);
   lxString GetPixmapFileName (void);
-  void SetWidth (uint width);
-  void SetHeight (uint height);
+  void SetWidth (unsigned int width);
+  void SetHeight (unsigned int height);
 
 };
 

@@ -72,8 +72,8 @@ CWindow1::_OnCreate(CControl * control)
 };
 
 void
-CWindow1::PreferencesMouseButtonPress (CControl * control, uint button, uint x,
-			       uint y, uint state)
+CWindow1::PreferencesMouseButtonPress (CControl * control, unsigned int button, unsigned int x,
+			       unsigned int y, unsigned int state)
 {
   lxString temp;
   FILE* fout;
@@ -101,8 +101,8 @@ CWindow1::PreferencesMouseButtonPress (CControl * control, uint button, uint x,
 };
 
 void
-CWindow1::NewMouseButtonPress (CControl * control, uint button, uint x,
-			       uint y, uint state)
+CWindow1::NewMouseButtonPress (CControl * control, unsigned int button, unsigned int x,
+			       unsigned int y, unsigned int state)
 {
   if (Save)
   {
@@ -114,8 +114,8 @@ CWindow1::NewMouseButtonPress (CControl * control, uint button, uint x,
 };
 
 void
-CWindow1::NewWindowMouseButtonPress (CControl * control, uint button, uint x,
-				     uint y, uint state)
+CWindow1::NewWindowMouseButtonPress (CControl * control, unsigned int button, unsigned int x,
+				     unsigned int y, unsigned int state)
 {
   if (Save)
     {
@@ -151,8 +151,8 @@ CWindow1::NewWindowMouseButtonPress (CControl * control, uint button, uint x,
 };
 
 void
-CWindow1::ClearMouseButtonPress (CControl * control, uint button, uint x,
-				 uint y, uint state)
+CWindow1::ClearMouseButtonPress (CControl * control, unsigned int button, unsigned int x,
+				 unsigned int y, unsigned int state)
 {
 
   operation = "editar";
@@ -163,16 +163,16 @@ CWindow1::ClearMouseButtonPress (CControl * control, uint button, uint x,
 };
 
 void
-CWindow1::SaveMouseButtonPress (CControl * control, uint button, uint x,
-				uint y, uint state)
+CWindow1::SaveMouseButtonPress (CControl * control, unsigned int button, unsigned int x,
+				unsigned int y, unsigned int state)
 {
   Window2.MakeList (false);
   Save = false;
 };
 
 void
-CWindow1::ExitMouseButtonPress (CControl * control, uint button, uint x,
-				uint y, uint state)
+CWindow1::ExitMouseButtonPress (CControl * control, unsigned int button, unsigned int x,
+				unsigned int y, unsigned int state)
 {
   if (Save)
   {
@@ -183,8 +183,8 @@ CWindow1::ExitMouseButtonPress (CControl * control, uint button, uint x,
 };
 
 void
-CWindow1::DeleteMouseButtonPress (CControl * control, uint button, uint x,
-				  uint y, uint state)
+CWindow1::DeleteMouseButtonPress (CControl * control, unsigned int button, unsigned int x,
+				  unsigned int y, unsigned int state)
 {
   Window2.DestroyChild (Window2.GetControlOnFocus ());
   Window2.ListPropierties (&Window2);
@@ -192,16 +192,16 @@ CWindow1::DeleteMouseButtonPress (CControl * control, uint button, uint x,
 };
 
 void
-CWindow1::OptionsMouseButtonPress (CControl * control, uint button, uint x,
-				   uint y, uint state)
+CWindow1::OptionsMouseButtonPress (CControl * control, unsigned int button, unsigned int x,
+				   unsigned int y, unsigned int state)
 {
   Input ("Options:", POptions);
   Save = true;
 };
 
 void
-CWindow1::WindowsMouseButtonPress (CControl * control, uint button, uint x,
-				   uint y, uint state)
+CWindow1::WindowsMouseButtonPress (CControl * control, unsigned int button, unsigned int x,
+				   unsigned int y, unsigned int state)
 {
   CItemMenu *im;
   im = dynamic_cast < CItemMenu * >(control);
@@ -219,8 +219,8 @@ CWindow1::WindowsMouseButtonPress (CControl * control, uint button, uint x,
 };
 
 void
-CWindow1::MouseButtonClick (CControl * control, uint button, uint x, uint y,
-			    uint state)
+CWindow1::MouseButtonClick (CControl * control, unsigned int button, unsigned int x, unsigned int y,
+			    unsigned int state)
 {
   Window1.SetTitle ("LXRAD Layout - " + ((CButton *) control)->GetName ());
   operation = ((CButton *) control)->GetName ();
@@ -228,22 +228,22 @@ CWindow1::MouseButtonClick (CControl * control, uint button, uint x, uint y,
 };
 
 void
-CWindow1::ContentsMouseButtonPress (CControl * control, uint button, uint x, uint y,
-			    uint state)
+CWindow1::ContentsMouseButtonPress (CControl * control, unsigned int button, unsigned int x, unsigned int y,
+			    unsigned int state)
 {
   system((Browser+" "+lxString(_SHARE)+"/../docs/index.html&").c_str());
 };
 
 void
-CWindow1::ReferenceMouseButtonPress (CControl * control, uint button, uint x, uint y,
-			    uint state)
+CWindow1::ReferenceMouseButtonPress (CControl * control, unsigned int button, unsigned int x, unsigned int y,
+			    unsigned int state)
 {
   system((Browser+" "+lxString(_SHARE)+"/../docs/reference.html&").c_str());
 };
 
 void
-CWindow1::RunMouseButtonPress (CControl * control, uint button, uint x, uint y,
-			    uint state)
+CWindow1::RunMouseButtonPress (CControl * control, unsigned int button, unsigned int x, unsigned int y,
+			    unsigned int state)
 {
   chdir(PDir.c_str());
   //Window2.MakeList(false);
@@ -251,8 +251,8 @@ CWindow1::RunMouseButtonPress (CControl * control, uint button, uint x, uint y,
 };
 
 void
-CWindow1::BuildMouseButtonPress (CControl * control, uint button, uint x, uint y,
-			    uint state)
+CWindow1::BuildMouseButtonPress (CControl * control, unsigned int button, unsigned int x, unsigned int y,
+			    unsigned int state)
 {
   chdir(PDir.c_str());
   Window2.MakeList(false);
@@ -260,8 +260,8 @@ CWindow1::BuildMouseButtonPress (CControl * control, uint button, uint x, uint y
 };
 
 void
-CWindow1::SourceMouseButtonPress (CControl * control, uint button, uint x, uint y,
-			    uint state)
+CWindow1::SourceMouseButtonPress (CControl * control, unsigned int button, unsigned int x, unsigned int y,
+			    unsigned int state)
 {	
   chdir(PDir.c_str());
   Window2.MakeList(false);
@@ -269,8 +269,8 @@ CWindow1::SourceMouseButtonPress (CControl * control, uint button, uint x, uint 
 };
 
 void
-CWindow1::DebugMouseButtonPress (CControl * control, uint button, uint x, uint y,
-			    uint state)
+CWindow1::DebugMouseButtonPress (CControl * control, unsigned int button, unsigned int x, unsigned int y,
+			    unsigned int state)
 {	
   string temp;
   chdir(PDir.c_str());

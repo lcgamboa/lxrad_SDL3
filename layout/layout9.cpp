@@ -10,7 +10,7 @@ CWindow9 Window9;
 
 
 void  
-CWindow9::SubMenuMouseButtonRelease(CControl * control, uint button, uint x, uint y,uint state)
+CWindow9::SubMenuMouseButtonRelease(CControl * control, unsigned int button, unsigned int x, unsigned int y,unsigned int state)
 {	
   CControl *ctrl;	
   if(Window2.GetControlOnFocus () != NULL)
@@ -29,7 +29,7 @@ CWindow9::SubMenuMouseButtonRelease(CControl * control, uint button, uint x, uin
 
 
 void
-CWindow9::button1_MouseButtonRelease(CControl * control, uint button, uint x, uint y,uint state)
+CWindow9::button1_MouseButtonRelease(CControl * control, unsigned int button, unsigned int x, unsigned int y,unsigned int state)
 {
   CItemMenu *ctrl=dynamic_cast<CItemMenu*>(Window2.GetControlOnFocus());	
   if(ctrl)
@@ -47,7 +47,7 @@ CWindow9::button1_MouseButtonRelease(CControl * control, uint button, uint x, ui
 };
 
 void
-CWindow9::button2_MouseButtonRelease(CControl * control, uint button, uint x, uint y,uint state)
+CWindow9::button2_MouseButtonRelease(CControl * control, unsigned int button, unsigned int x, unsigned int y,unsigned int state)
 {
   Window9.HideExclusive(); 
 };

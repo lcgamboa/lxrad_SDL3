@@ -301,7 +301,7 @@ CPaint::Rectangle(int x, int y, int w, int h)
 }
 
 void
-CPaint::Frame(int x, int y, int w, int h, uint wb)
+CPaint::Frame(int x, int y, int w, int h, unsigned int wb)
 {
  int x2, y2, temp;
  x2 = x + w;
@@ -322,7 +322,7 @@ CPaint::Frame(int x, int y, int w, int h, uint wb)
   }
  w = x2 - x;
  h = y2 - y;
- for (uint c = 0; c < wb; c++)
+ for (unsigned int c = 0; c < wb; c++)
   {
    SDL_FRect fillRect = {(float) ((RX + x + c) * Scalex), (float) ((RY + y + c) * Scaley), (float) ((w - (c * 2)) * Scalex), (float) ((h - (c * 2)) * Scaley)};
    SDL_RenderRect (Win->GetRenderer (), &fillRect);
@@ -330,10 +330,10 @@ CPaint::Frame(int x, int y, int w, int h, uint wb)
 }
 
 void
-CPaint::LowerFrame(int x, int y, int w, int h, uint wb)
+CPaint::LowerFrame(int x, int y, int w, int h, unsigned int wb)
 {
  SDL_Color OldPen;
- for (uint c = 0; c < wb; c++)
+ for (unsigned int c = 0; c < wb; c++)
   {
    OldPen = Pen.GetFgColor ();
    Pen.SetFgColor (ColorByName ("gray35"));
@@ -353,10 +353,10 @@ CPaint::LowerFrame(int x, int y, int w, int h, uint wb)
 }
 
 void
-CPaint::RaiserFrame(int x, int y, int w, int h, uint wb)
+CPaint::RaiserFrame(int x, int y, int w, int h, unsigned int wb)
 {
  SDL_Color OldPen;
- for (uint c = 0; c < wb; c++)
+ for (unsigned int c = 0; c < wb; c++)
   {
    OldPen = Pen.GetFgColor ();
    Pen.SetFgColor (ColorByName ("gray96"));

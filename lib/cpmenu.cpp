@@ -59,7 +59,7 @@ CPMenu::CPMenu (void)
 }
 
 void
-CPMenu::SetOpenerRect(int x, int y, uint w, uint h)
+CPMenu::SetOpenerRect(int x, int y, unsigned int w, unsigned int h)
 {
   OpenerX = x;
   OpenerY = y;
@@ -204,7 +204,7 @@ CPMenu::GetContext (void)
   
   Context.AddLine ("MenuItems=" + GetMenuItems() + ";MenuItems");
   
-  for (uint i = 0; i < Context.GetLinesCount(); i++)
+  for (unsigned int i = 0; i < Context.GetLinesCount(); i++)
   {
   if(Context.GetLine(i).find("PopupMenu") == 0)
     Context.DelLine(i);
@@ -218,7 +218,7 @@ CPMenu::SetContext (lxStringList context)
 {
   Erase ();
   CControl::SetContext (context);
-  for (uint i = 0; i < context.GetLinesCount (); i++)
+  for (unsigned int i = 0; i < context.GetLinesCount (); i++)
     {
       lxString line = Context.GetLine (i);
       lxString arg;

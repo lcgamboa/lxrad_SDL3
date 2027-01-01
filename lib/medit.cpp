@@ -33,7 +33,7 @@ SDL_Keycode
 MEdit (CEdit * control, SDL_Event event)
 {
   //buffers 
-  uint cursorpos;
+  unsigned int cursorpos;
   SDL_Keycode key=event.key.key;
 
 
@@ -73,7 +73,7 @@ MEdit (CEdit * control, SDL_Event event)
 	case SDLK_BACKSPACE:
 	  if (control->GetText ().size () > 0)
 	    {
-	      uint cursorpos;
+	      unsigned int cursorpos;
 	      cursorpos = control->GetCursorPos ();
 	      lxString nstr = strndel (control->GetText ().c_str (), cursorpos);
 	      control->SetText (nstr);
@@ -97,7 +97,7 @@ MEdit (CEdit * control, SDL_Event event)
 	  break;
 	default:
 	     if (control->GetText ().size () ==
-		  (uint) (control->GetMaxLenght ()))
+		  (unsigned int) (control->GetMaxLenght ()))
 		return key;
 	      cursorpos = control->GetCursorPos ();
 	      lxString nstr = strnadd (control->GetText (), SDL_GetKeyName(key)[0], cursorpos);

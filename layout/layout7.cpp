@@ -11,7 +11,7 @@ CWindow7 Window7;
 #include"layout2.h"
 
 void  
-CWindow7::lxStringListMouseButtonRelease(CControl * control, uint button, uint x, uint y,uint state)
+CWindow7::lxStringListMouseButtonRelease(CControl * control, unsigned int button, unsigned int x, unsigned int y,unsigned int state)
 {
   Window7.cl = dynamic_cast<CList*>(Window2.GetControlOnFocus ());
   Window7.cc = dynamic_cast<CCombo*>(Window2.GetControlOnFocus ());
@@ -30,7 +30,7 @@ CWindow7::lxStringListMouseButtonRelease(CControl * control, uint button, uint x
 };
 
 void
-CWindow7::button1_MouseButtonRelease(CControl * control, uint button, uint x, uint y,uint state)
+CWindow7::button1_MouseButtonRelease(CControl * control, unsigned int button, unsigned int x, unsigned int y,unsigned int state)
 {
   lxString item;
   if(Input("Add lxString: ",item))
@@ -40,19 +40,19 @@ CWindow7::button1_MouseButtonRelease(CControl * control, uint button, uint x, ui
 };
 
 void
-CWindow7::button2_MouseButtonRelease(CControl * control, uint button, uint x, uint y,uint state)
+CWindow7::button2_MouseButtonRelease(CControl * control, unsigned int button, unsigned int x, unsigned int y,unsigned int state)
 {
   list1.DeleteItem(list1.GetSelectedItemN());
 };
 
 void
-CWindow7::button3_MouseButtonRelease(CControl * control, uint button, uint x, uint y,uint state)
+CWindow7::button3_MouseButtonRelease(CControl * control, unsigned int button, unsigned int x, unsigned int y,unsigned int state)
 {
   list1.DeleteItems();
 };
 
 void
-CWindow7::button4_MouseButtonRelease(CControl * control, uint button, uint x, uint y,uint state)
+CWindow7::button4_MouseButtonRelease(CControl * control, unsigned int button, unsigned int x, unsigned int y,unsigned int state)
 {
   HideExclusive(); 
   if(cl)cl->SetItems(list1.GetItems());

@@ -379,7 +379,7 @@ void
 CLabel::SwapVirtual (void)
 {
   int x, y;
-  uint w, h;
+  unsigned int w, h;
 
   x = X;
   y = Y;
@@ -422,7 +422,7 @@ CLabel::SetContext (lxStringList context)
   lxString name, type, value;
 
   CControl::SetContext (context);
-  for (uint i = 0; i < context.GetLinesCount (); i++)
+  for (unsigned int i = 0; i < context.GetLinesCount (); i++)
     {
       xml_in (Context.GetLine (i), name, type, value);
       if (name.compare (lxT("Text")) == 0)
@@ -458,7 +458,7 @@ CAlign CLabel::GetAlign (void)
   return Align;
 };
 
-uint
+unsigned int
 CLabel::GetTextWidth (void)
 {
   int width;  
@@ -466,19 +466,19 @@ CLabel::GetTextWidth (void)
   return width;
 };
 
-uint
+unsigned int
 CLabel::GetTextAsc (void)
 {  
   return TTF_GetFontAscent(CFont.GetTTFFont ())+4;
 };
 
-uint
+unsigned int
 CLabel::GetTextDes (void)
 {
   return TTF_GetFontDescent(CFont.GetTTFFont ())+4;
 };
 
-uint
+unsigned int
 CLabel::GetTextHeight (void)
 {
   //return TTF_GetFontHeight(CFont.GetTTFFont ());
@@ -486,7 +486,7 @@ CLabel::GetTextHeight (void)
   return GetTextAsc () + GetTextDes ();
 };
 
-uint
+unsigned int
 CLabel::GetTextMaxDisplay (void)
 {
   return TextMaxDisplay;
@@ -516,20 +516,20 @@ CLabel::button_release (XEvent event)
 };
 */
 
-uint
+unsigned int
 CLabel::GetTextPosition (void)
 {
   return TextPosition;
 };
 
-uint
+unsigned int
 CLabel::GetTextPointer (void)
 {
   return TextPointer;
 };
 
 void
-CLabel::SetTextPointer (uint pointer)
+CLabel::SetTextPointer (unsigned int pointer)
 {
   if (pointer <= Text.size ())
     TextPointer = pointer;

@@ -602,7 +602,7 @@ CApplication::GetAWindowCount(void)
 };
 
 CWindow *
-CApplication::GetAWindow(uint window)
+CApplication::GetAWindow(unsigned int window)
 {
  if (((int) window <= AWindowCount)&&(AWindowCount >= 0))
   return AWindowList[window];

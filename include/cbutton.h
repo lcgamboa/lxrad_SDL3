@@ -48,8 +48,8 @@ public:
   bool GetPress (void);
   void SetText (lxString t);
   lxString GetText (void);
-  void SetWidth (uint width);
-  void SetHeight (uint height);
+  void SetWidth (unsigned int width);
+  void SetHeight (unsigned int height);
   //eventos
   virtual void key_press (SDL_Event event);
   void key_release (SDL_Event event);

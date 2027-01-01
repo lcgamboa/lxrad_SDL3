@@ -260,13 +260,13 @@ CText::GetText(void)
 }
 
 lxString
-CText::GetLine (uint linen)
+CText::GetLine (unsigned int linen)
 {
  return Lines.GetLine (linen);
 }
 
 void
-CText::SetCursorPos(uint cursorpos)
+CText::SetCursorPos(unsigned int cursorpos)
 {
  DrawCursor ();
  CursorPos = cursorpos;
@@ -343,7 +343,7 @@ CText::key_press(SDL_Event event)
    str = new char[GetCursorPos () + 1];
    strncpy (str, Lines.GetLine (CursorLin).c_str (), GetCursorPos ());
    str[GetCursorPos ()] = '\0';
-   for (uint a = 1; a <= GetCursorPos (); a++)
+   for (unsigned int a = 1; a <= GetCursorPos (); a++)
     Lines.SetLine (strndel (Lines.GetLine (CursorLin), 1), CursorLin);
    InsertLine (str);
    delete[] str;
@@ -374,7 +374,7 @@ CText::SetY(int y)
 }
 
 void
-CText::SetWidth(uint width)
+CText::SetWidth(unsigned int width)
 {
  /*
   if (Lines.GetLinesCount () >= 0)
@@ -388,14 +388,14 @@ CText::SetWidth(uint width)
 }
 
 void
-CText::SetHeight(uint height)
+CText::SetHeight(unsigned int height)
 {
  Scroll->SetHeight (height);
  CControl::SetHeight (height);
 }
 
 void
-CText::ScrollOnButtonPress(CControl * control, const uint button, const uint x, const uint y, const uint state)
+CText::ScrollOnButtonPress(CControl * control, const unsigned int button, const unsigned int x, const unsigned int y, const unsigned int state)
 {
  Update ();
 }

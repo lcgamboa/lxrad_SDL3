@@ -39,38 +39,38 @@ public:
   
   void _OnCreate(CControl * control);
 
-  void PreferencesMouseButtonPress (CControl * control, uint button, uint x, uint y,
-			     uint state);
-  void NewMouseButtonPress (CControl * control, uint button, uint x, uint y,
-			     uint state);
-  void NewWindowMouseButtonPress (CControl * control, uint button, uint x, uint y,
-			     uint state);
-  void ClearMouseButtonPress (CControl * control, uint button, uint x, uint y,
-			      uint state);
-  void SaveMouseButtonPress (CControl * control, uint button, uint x, uint y,
-			     uint state);
-  void MouseButtonClick (CControl * control, uint button, uint x, uint y,
-			 uint state);
-  void ExitMouseButtonPress (CControl * control, uint button, uint x, uint y,
-			     uint state);
-  void DeleteMouseButtonPress (CControl * control, uint button, uint x,
-			       uint y, uint state);
-  void OptionsMouseButtonPress (CControl * control, uint button, uint x,
-			       uint y, uint state);
-  void WindowsMouseButtonPress (CControl * control, uint button, uint x,
-			       uint y, uint state);
-  void ContentsMouseButtonPress (CControl * control, uint button, uint x,
-			       uint y, uint state);
-  void ReferenceMouseButtonPress (CControl * control, uint button, uint x,
-			       uint y, uint state);
-  void RunMouseButtonPress (CControl * control, uint button, uint x,
-			       uint y, uint state);
-  void BuildMouseButtonPress (CControl * control, uint button, uint x,
-			       uint y, uint state);
-  void SourceMouseButtonPress (CControl * control, uint button, uint x,
-			       uint y, uint state);
-  void DebugMouseButtonPress (CControl * control, uint button, uint x,
-			       uint y, uint state);
+  void PreferencesMouseButtonPress (CControl * control, unsigned int button, unsigned int x, unsigned int y,
+			     unsigned int state);
+  void NewMouseButtonPress (CControl * control, unsigned int button, unsigned int x, unsigned int y,
+			     unsigned int state);
+  void NewWindowMouseButtonPress (CControl * control, unsigned int button, unsigned int x, unsigned int y,
+			     unsigned int state);
+  void ClearMouseButtonPress (CControl * control, unsigned int button, unsigned int x, unsigned int y,
+			      unsigned int state);
+  void SaveMouseButtonPress (CControl * control, unsigned int button, unsigned int x, unsigned int y,
+			     unsigned int state);
+  void MouseButtonClick (CControl * control, unsigned int button, unsigned int x, unsigned int y,
+			 unsigned int state);
+  void ExitMouseButtonPress (CControl * control, unsigned int button, unsigned int x, unsigned int y,
+			     unsigned int state);
+  void DeleteMouseButtonPress (CControl * control, unsigned int button, unsigned int x,
+			       unsigned int y, unsigned int state);
+  void OptionsMouseButtonPress (CControl * control, unsigned int button, unsigned int x,
+			       unsigned int y, unsigned int state);
+  void WindowsMouseButtonPress (CControl * control, unsigned int button, unsigned int x,
+			       unsigned int y, unsigned int state);
+  void ContentsMouseButtonPress (CControl * control, unsigned int button, unsigned int x,
+			       unsigned int y, unsigned int state);
+  void ReferenceMouseButtonPress (CControl * control, unsigned int button, unsigned int x,
+			       unsigned int y, unsigned int state);
+  void RunMouseButtonPress (CControl * control, unsigned int button, unsigned int x,
+			       unsigned int y, unsigned int state);
+  void BuildMouseButtonPress (CControl * control, unsigned int button, unsigned int x,
+			       unsigned int y, unsigned int state);
+  void SourceMouseButtonPress (CControl * control, unsigned int button, unsigned int x,
+			       unsigned int y, unsigned int state);
+  void DebugMouseButtonPress (CControl * control, unsigned int button, unsigned int x,
+			       unsigned int y, unsigned int state);
     CWindow1 (void);
 };
 

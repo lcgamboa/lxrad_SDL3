@@ -15,16 +15,16 @@ class CWindow8:public CWindow
   CButton button5;
   CButton button6;
   /*#Events*/
-  void button1_MouseButtonRelease(CControl * control, uint button, uint x, uint y,uint state);
-  void button2_MouseButtonRelease(CControl * control, uint button, uint x, uint y,uint state);
-  void button3_MouseButtonRelease(CControl * control, uint button, uint x, uint y,uint state);
-  void button4_MouseButtonRelease(CControl * control, uint button, uint x, uint y,uint state);
-  void button5_MouseButtonRelease(CControl * control, uint button, uint x, uint y,uint state);
-  void button6_MouseButtonRelease(CControl * control, uint button, uint x, uint y,uint state);
+  void button1_MouseButtonRelease(CControl * control, unsigned int button, unsigned int x, unsigned int y,unsigned int state);
+  void button2_MouseButtonRelease(CControl * control, unsigned int button, unsigned int x, unsigned int y,unsigned int state);
+  void button3_MouseButtonRelease(CControl * control, unsigned int button, unsigned int x, unsigned int y,unsigned int state);
+  void button4_MouseButtonRelease(CControl * control, unsigned int button, unsigned int x, unsigned int y,unsigned int state);
+  void button5_MouseButtonRelease(CControl * control, unsigned int button, unsigned int x, unsigned int y,unsigned int state);
+  void button6_MouseButtonRelease(CControl * control, unsigned int button, unsigned int x, unsigned int y,unsigned int state);
   /*#Others*/
   CMenu *menu;
   CPMenu *pmenu;
-  void MenuItensMouseButtonRelease(CControl * control, uint button, uint x, uint y,uint state);
+  void MenuItensMouseButtonRelease(CControl * control, unsigned int button, unsigned int x, unsigned int y,unsigned int state);
   CWindow8(void);
 };
  extern CWindow8 Window8 ;

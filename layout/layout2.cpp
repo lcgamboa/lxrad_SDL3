@@ -35,7 +35,7 @@ space2underline(lxString str)
 {
   lxString out=str;	
   
-  for(uint i=0; i<str.size();i++)
+  for(unsigned int i=0; i<str.size();i++)
     if(str[i] == ' ') out[i]='_';
   
   return out;
@@ -326,7 +326,7 @@ bool
 CWindow2::testline(lxString line)
 {
 int pos;
-for(uint a =0 ; a < linesbak.GetLinesCount();a++)
+for(unsigned int a =0 ; a < linesbak.GetLinesCount();a++)
 {
   pos = line.compare(linesbak.GetLine(a));  
   if(pos ==0)return true;
@@ -416,7 +416,7 @@ CWindow2::MakeList (bool prompt)
 	  file=fopen (filename.c_str (),"w");
 	  fprintf(file, "#ifndef CWINDOW%i \n#define CWINDOW%i\n\n#include<lxrad.h>\n\nclass CWindow%i:public CWindow\n{\n  public:\n",WN,WN,WN);
 	  List = GetContext ();
-	  for (uint a = 0; a < List.GetLinesCount (); a++)
+	  for (unsigned int a = 0; a < List.GetLinesCount (); a++)
 	    {
 	      line = List.GetLine (a);
 	      ctype = eqparse (line, arg);
@@ -436,7 +436,7 @@ CWindow2::MakeList (bool prompt)
 	      fprintf(file,"  %s %s;\n",controle->GetClass ().c_str(),ctname.c_str());
 
 	      List = controle->GetContext ();
-	      for (uint a = 0; a < List.GetLinesCount (); a++)
+	      for (unsigned int a = 0; a < List.GetLinesCount (); a++)
 		{
 		  line = List.GetLine (a);
 		  ctype = eqparse (line, arg);
@@ -482,7 +482,7 @@ CWindow2::MakeList (bool prompt)
 
 	  filec="";
 	  List = GetContext ();
-	  for (uint a = 0; a < List.GetLinesCount (); a++)
+	  for (unsigned int a = 0; a < List.GetLinesCount (); a++)
 	    {
 	      line = List.GetLine (a);
 	      ctype = eqparse (line, arg);
@@ -501,7 +501,7 @@ CWindow2::MakeList (bool prompt)
 		      ctname = controle->GetName ();
 		      fprintf(file,"  %s %s;\n", controle->GetClass ().c_str(), ctname.c_str());
 		      List = controle->GetContext ();
-		      for (uint a = 0; a < List.GetLinesCount (); a++)
+		      for (unsigned int a = 0; a < List.GetLinesCount (); a++)
 			{
 			  line = List.GetLine (a);
 			  ctype = eqparse (line, arg);
@@ -540,7 +540,7 @@ CWindow2::MakeList (bool prompt)
 	  file=fopen (filename.c_str (),"w");
 	 // fprintf(file, "#ifndef CWINDOW%i \n#define CWINDOW%i\n\n#include<lxrad.h>\n\nclass CWindow%i:public CWindow\n{\n  public:\n",WN,WN,WN);
 	  List = GetContext ();
-	  for (uint a = 0; a < List.GetLinesCount (); a++)
+	  for (unsigned int a = 0; a < List.GetLinesCount (); a++)
 	    {
 	      line = List.GetLine (a);
 	      ctype = eqparse (line, arg);
@@ -564,7 +564,7 @@ CWindow2::MakeList (bool prompt)
 	      //fprintf(file,"  %s %s;\n",controle->GetClass ().c_str(),ctname.c_str());
 
 	      List = controle->GetContext ();
-	      for (uint a = 0; a < List.GetLinesCount (); a++)
+	      for (unsigned int a = 0; a < List.GetLinesCount (); a++)
 		{
 		  line = List.GetLine (a);
 		  ctype = eqparse (line, arg);
@@ -605,7 +605,7 @@ CWindow2::MakeList (bool prompt)
 		  {
 	  filec2="";
 	  List = GetContext ();
-	  for (uint a = 0; a < List.GetLinesCount (); a++)
+	  for (unsigned int a = 0; a < List.GetLinesCount (); a++)
 	    {
 	      line = List.GetLine (a);
 	      ctype = eqparse (line, arg);
@@ -629,7 +629,7 @@ CWindow2::MakeList (bool prompt)
 		      controle = Child[count];
 		      ctname = controle->GetName ();
 		      List = controle->GetContext ();
-		      for (uint a = 0; a < List.GetLinesCount (); a++)
+		      for (unsigned int a = 0; a < List.GetLinesCount (); a++)
 			{
 			  line = List.GetLine (a);
 			  ctype = eqparse (line, arg);
@@ -667,7 +667,7 @@ CWindow2::MakeList (bool prompt)
       fprintf(file, "CWindow%i::CWindow%i(void)\n{\n",WN,WN);
       fprintf(file,"  SetFOwner(this);\n");
       List = GetContext ();
-      for (uint a = 0; a < List.GetLinesCount (); a++)
+      for (unsigned int a = 0; a < List.GetLinesCount (); a++)
 	{
 	  line = List.GetLine (a);
 	  ctype = eqparse (line, arg);
@@ -703,7 +703,7 @@ CWindow2::MakeList (bool prompt)
 	  fprintf(file,"  //%s\n",ctname.c_str());
 	  fprintf(file,"  %s.SetFOwner(this);\n",ctname.c_str());
 	  List = controle->GetContext ();
-	  for (uint a = 0; a < List.GetLinesCount (); a++)
+	  for (unsigned int a = 0; a < List.GetLinesCount (); a++)
 	    {
 	      line = List.GetLine (a);
 	      ctype = eqparse (line, arg);
@@ -768,7 +768,7 @@ CWindow2::MakeProject (lxString basename)
   fprintf(file,"LXRAD Context\n\n");
   fprintf(file,"#Window%i\n",WN);
   List = GetContext ();
-  for (uint a = 0; a < List.GetLinesCount (); a++)
+  for (unsigned int a = 0; a < List.GetLinesCount (); a++)
     {
       fprintf(file,"%s\n",List.GetLine (a).c_str());
     };
@@ -780,7 +780,7 @@ CWindow2::MakeProject (lxString basename)
       fprintf(file,"#%%%s\n", controle->GetClass().c_str());
 
       List = controle->GetContext ();
-      for (uint a = 0; a < List.GetLinesCount (); a++)
+      for (unsigned int a = 0; a < List.GetLinesCount (); a++)
 	{
 	  fprintf(file,"%s\n",List.GetLine (a).c_str());
 	};
@@ -930,8 +930,8 @@ CWindow2::LoadProject (lxString dirname, lxString filename)
 
 
 void
-CWindow2::Window2MouseButtonClick (CControl * control, uint button, uint x,
-				   uint y, uint state)
+CWindow2::Window2MouseButtonClick (CControl * control, unsigned int button, unsigned int x,
+				   unsigned int y, unsigned int state)
 {
   if (operation.compare ("editar") == 0)
     {
@@ -994,7 +994,7 @@ CWindow2::ListPropierties (CControl * control)
   Window6.combo1.SetSelectedItem(control->GetName());	
   
   int b = 0, c = 0;
-  for (uint a = 0; a < cList.GetLinesCount (); a++)
+  for (unsigned int a = 0; a < cList.GetLinesCount (); a++)
     {
       line = cList.GetLine (a);
       ctype = eqparse (line, arg);
@@ -1154,8 +1154,8 @@ CWindow2::SCreateChild(CControl * control)
 };
 
 void
-CWindow2::GKeyboardPress (CControl * control, uint key, uint x, uint y,
-			  uint mask)
+CWindow2::GKeyboardPress (CControl * control, unsigned int key, unsigned int x, unsigned int y,
+			  unsigned int mask)
 {
   KeySym dkey = XkbKeycodeToKeysym (Window2.GetADisplay (), key, 1,0);
 
@@ -1201,8 +1201,8 @@ break;
 };
 
 void
-CWindow2::GMouseButtonPress (CControl * control, uint button, uint x, uint y,
-			     uint state)
+CWindow2::GMouseButtonPress (CControl * control, unsigned int button, unsigned int x, unsigned int y,
+			     unsigned int state)
 {
   if (button == 1)
     {
@@ -1213,8 +1213,8 @@ CWindow2::GMouseButtonPress (CControl * control, uint button, uint x, uint y,
 };
 
 void
-CWindow2::GMouseButtonRelease (CControl * control, uint button, uint x,
-			       uint y, uint state)
+CWindow2::GMouseButtonRelease (CControl * control, unsigned int button, unsigned int x,
+			       unsigned int y, unsigned int state)
 {
 
   if ((button == 1) && (Move))
@@ -1247,7 +1247,7 @@ CWindow2::GMouseButtonRelease (CControl * control, uint button, uint x,
 
 
 void
-CWindow2::GMouseMove (CControl * control, uint x, uint y)
+CWindow2::GMouseMove (CControl * control, unsigned int x, unsigned int y)
 {
   if (Move)
     {
@@ -1275,13 +1275,13 @@ CWindow2::WriteEvents (lxString name, lxString event)
   pos = event.find ("Mouse");
   if (pos >= 0)
     {
-      out += "(CControl * control, uint button, uint x, uint y,uint state)";
+      out += "(CControl * control, unsigned int button, unsigned int x, unsigned int y,unsigned int state)";
     }
   else
     {
       pos = event.find ("Keyboard");
       if (pos >= 0)
-	out += "(CControl * control, uint key, uint x, uint y,uint mask)";
+	out += "(CControl * control, unsigned int key, unsigned int x, unsigned int y,unsigned int mask)";
       else
 	out += "(CControl * control)";
     };

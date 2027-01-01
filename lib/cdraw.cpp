@@ -85,7 +85,7 @@ CDraw::Destroy(void)
 };
 
 void
-CDraw::SetWidth(uint width)
+CDraw::SetWidth(unsigned int width)
 {
  if (Paint != NULL)
   {
@@ -104,7 +104,7 @@ CDraw::SetWidth(uint width)
 }
 
 void
-CDraw::SetHeight(uint height)
+CDraw::SetHeight(unsigned int height)
 {
  if (Paint != NULL)
   {
@@ -200,7 +200,7 @@ CDraw::SetContext(lxStringList context)
 {
  Erase ();
  CControl::SetContext (context);
- for (uint i = 0; i < context.GetLinesCount (); i++)
+ for (unsigned int i = 0; i < context.GetLinesCount (); i++)
   {
    lxString line = Context.GetLine (i);
    lxString arg;

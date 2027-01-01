@@ -86,7 +86,7 @@ public:
   bool GetExit (void);
   //propiedades
   int GetAWindowCount (void);
-  CWindow *GetAWindow (uint window);
+  CWindow *GetAWindow (unsigned int window);
   CWindow *GetARootWindow (void);
   void SetModalWindow (CWindow * mwindow);
   CWindow * GetModalWindow (void);

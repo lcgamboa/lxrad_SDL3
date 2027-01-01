@@ -19,7 +19,7 @@ CWindow5::_OnCreate(CControl * control)
 
 
 void
-CWindow5::button1_MouseButtonClick(CControl * control, uint button, uint x, uint y,uint state)
+CWindow5::button1_MouseButtonClick(CControl * control, unsigned int button, unsigned int x, unsigned int y,unsigned int state)
 {
   operation = "editar";
   
@@ -102,14 +102,14 @@ CWindow5::button1_MouseButtonClick(CControl * control, uint button, uint x, uint
 };
 
 void
-CWindow5::button2_MouseButtonClick(CControl * control, uint button, uint x, uint y,uint state)
+CWindow5::button2_MouseButtonClick(CControl * control, unsigned int button, unsigned int x, unsigned int y,unsigned int state)
 {
   HideExclusive();		
   Window1.WDestroy ();
 };
 
 void
-CWindow5::button3_MouseButtonClick(CControl * control, uint button, uint x, uint y,uint state)
+CWindow5::button3_MouseButtonClick(CControl * control, unsigned int button, unsigned int x, unsigned int y,unsigned int state)
 {
   if(fdialog1.Run())
   {
@@ -118,7 +118,7 @@ CWindow5::button3_MouseButtonClick(CControl * control, uint button, uint x, uint
 };
 
 void
-CWindow5::button4_MouseButtonClick(CControl * control, uint button, uint x, uint y,uint state)
+CWindow5::button4_MouseButtonClick(CControl * control, unsigned int button, unsigned int x, unsigned int y,unsigned int state)
 {
   if(fdialog1.Run())
   {
@@ -128,7 +128,7 @@ CWindow5::button4_MouseButtonClick(CControl * control, uint button, uint x, uint
 
 
 void
-CWindow5::checkbox1_MouseButtonPress(CControl * control, uint button, uint x, uint y,uint state)
+CWindow5::checkbox1_MouseButtonPress(CControl * control, unsigned int button, unsigned int x, unsigned int y,unsigned int state)
 {
   checkbox2.SetCheck(!checkbox1.GetCheck());
   
@@ -151,7 +151,7 @@ CWindow5::checkbox1_MouseButtonPress(CControl * control, uint button, uint x, ui
 };
 
 void
-CWindow5::checkbox2_MouseButtonPress(CControl * control, uint button, uint x, uint y,uint state)
+CWindow5::checkbox2_MouseButtonPress(CControl * control, unsigned int button, unsigned int x, unsigned int y,unsigned int state)
 {
   checkbox1.SetCheck(!checkbox2.GetCheck());
   

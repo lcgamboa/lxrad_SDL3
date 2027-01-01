@@ -11,10 +11,10 @@ class CWindow9:public CWindow
   CButton button1;
   CButton button2;
   /*#Events*/
-  void button1_MouseButtonRelease(CControl * control, uint button, uint x, uint y,uint state);
-  void button2_MouseButtonRelease(CControl * control, uint button, uint x, uint y,uint state);
+  void button1_MouseButtonRelease(CControl * control, unsigned int button, unsigned int x, unsigned int y,unsigned int state);
+  void button2_MouseButtonRelease(CControl * control, unsigned int button, unsigned int x, unsigned int y,unsigned int state);
   /*#Others*/
-  void SubMenuMouseButtonRelease(CControl * control, uint button, uint x, uint y,uint state);
+  void SubMenuMouseButtonRelease(CControl * control, unsigned int button, unsigned int x, unsigned int y,unsigned int state);
   CWindow9(void);
 };
  extern CWindow9 Window9 ;

@@ -62,7 +62,7 @@ public:
   CEdit edit3;
   /*#Events*/
   void scroll_EvOnChangePosition(CControl * control);
-  void button_EvMouseButtonRelease(CControl * control, const uint button, const uint x,const  uint y, const uint state);
+  void button_EvMouseButtonRelease(CControl * control, const unsigned int button, const unsigned int x,const  unsigned int y, const unsigned int state);
   void edit_EvOnFocusOut(CControl * control);
   CColorDialog (void);
    ~CColorDialog (void);
@@ -73,7 +73,7 @@ public:
   void SetColorName (lxString cname);
   lxColor GetColor (void);
   void SetColor (lxColor c);
-  void SetColor (uint r, uint g, uint b);
+  void SetColor (unsigned int r, unsigned int g, unsigned int b);
   lxStringList GetContext (void);
   void SetContext (lxStringList context);
   //events

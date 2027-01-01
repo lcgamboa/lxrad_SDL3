@@ -293,7 +293,7 @@ CColorDialog::SetColor (lxColor c)
 }
 
 void
-CColorDialog::SetColor (uint r, uint g, uint b)
+CColorDialog::SetColor (unsigned int r, unsigned int g, unsigned int b)
 {
  Color = ColorByRGB (r, g, b);
 }
@@ -311,7 +311,7 @@ CColorDialog::SetContext (lxStringList context)
  Erase ();
  CControl::SetContext (context);
  /*
- for (uint i = 0; i < context.GetLinesCount (); i++)
+ for (unsigned int i = 0; i < context.GetLinesCount (); i++)
    {
      lxString line = Context.GetLine (i);
      lxString arg;
@@ -339,7 +339,7 @@ CColorDialog::edit_EvOnFocusOut (CControl * control)
 }
 
 void
-CColorDialog::button_EvMouseButtonRelease (CControl * control, const uint button, const uint x, const uint y, const uint state)
+CColorDialog::button_EvMouseButtonRelease (CControl * control, const unsigned int button, const unsigned int x, const unsigned int y, const unsigned int state)
 {
  int Result = control->GetTag ();
 

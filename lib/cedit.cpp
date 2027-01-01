@@ -122,8 +122,8 @@ CEdit::DrawCursor (void)
 
   TTF_Font *font = CFont.GetTTFFont ();
   lxString text = Text->GetText ();
-  uint cursorpos = CursorPos;
-  uint pointer = Text->GetTextPointer ();
+  unsigned int cursorpos = CursorPos;
+  unsigned int pointer = Text->GetTextPointer ();
   int innerWidth = ((int)Width > 10) ? ((int)Width - 10) : ((int)Width - 4);
   int cursorOffset = 0;
   int visibleWidth = 0;
@@ -207,7 +207,7 @@ CEdit::SetContext (lxStringList context)
   lxString name, type, value;
   Erase ();
   CControl::SetContext (context);
-  for (uint i = 0; i < context.GetLinesCount (); i++)
+  for (unsigned int i = 0; i < context.GetLinesCount (); i++)
     {
       lxString line = Context.GetLine (i);
       lxString arg;
@@ -277,7 +277,7 @@ CAlign CEdit::GetAlign (void)
 };
 
 void
-CEdit::SetCursorPos (uint cursorpos)
+CEdit::SetCursorPos (unsigned int cursorpos)
 {
   CursorPos = cursorpos;
   if (CursorPos > Text->GetText ().size ())
@@ -286,7 +286,7 @@ CEdit::SetCursorPos (uint cursorpos)
   Update();
 };
 
-uint CEdit::GetCursorPos (void)
+unsigned int CEdit::GetCursorPos (void)
 {
   return CursorPos;
 };
@@ -319,14 +319,14 @@ CEdit::SetY (int y)
 };
 
 void
-CEdit::SetWidth (uint width)
+CEdit::SetWidth (unsigned int width)
 {
   Text->SetWidth (width);
   CControl::SetWidth (width);
 };
 
 void
-CEdit::SetHeight (uint height)
+CEdit::SetHeight (unsigned int height)
 {
   Text->SetHeight (height);
   CControl::SetHeight (height);

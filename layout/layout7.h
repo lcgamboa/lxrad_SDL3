@@ -13,15 +13,15 @@ class CWindow7:public CWindow
   CButton button3;
   CButton button4;
   /*#Events*/
-  void button1_MouseButtonRelease(CControl * control, uint button, uint x, uint y,uint state);
-  void button2_MouseButtonRelease(CControl * control, uint button, uint x, uint y,uint state);
-  void button3_MouseButtonRelease(CControl * control, uint button, uint x, uint y,uint state);
-  void button4_MouseButtonRelease(CControl * control, uint button, uint x, uint y,uint state);
+  void button1_MouseButtonRelease(CControl * control, unsigned int button, unsigned int x, unsigned int y,unsigned int state);
+  void button2_MouseButtonRelease(CControl * control, unsigned int button, unsigned int x, unsigned int y,unsigned int state);
+  void button3_MouseButtonRelease(CControl * control, unsigned int button, unsigned int x, unsigned int y,unsigned int state);
+  void button4_MouseButtonRelease(CControl * control, unsigned int button, unsigned int x, unsigned int y,unsigned int state);
   /*#Others*/
   CList *cl;
   CCombo *cc;
   CWindow7(void);
-  void  lxStringListMouseButtonRelease(CControl * control, uint button, uint x, uint y,uint state);
+  void  lxStringListMouseButtonRelease(CControl * control, unsigned int button, unsigned int x, unsigned int y,unsigned int state);
 };
 
 extern CWindow7 Window7;

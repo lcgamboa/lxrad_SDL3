@@ -2,22 +2,22 @@
 #include"controlsdef.h"
 #include"layout1.h"
 
-uint tbuttonc = 1;
-uint ttoolbuttonc = 1;
-uint txpmbuttonc = 1;
-uint teditc = 1;
-uint tstringc = 1;
-uint tcheckboxc = 1;
-uint tdrawc = 1;
-uint tlistc = 1;
-uint tfilelistc = 1;
-uint tmenuc = 1;
-uint tpmenuc = 1;
-uint tscrollc = 1;
-uint tcomboc = 1;
-uint tfiledialogc =1;
-uint titemmenuc =1;
-uint ttimerc =1;
+unsigned int tbuttonc = 1;
+unsigned int ttoolbuttonc = 1;
+unsigned int txpmbuttonc = 1;
+unsigned int teditc = 1;
+unsigned int tstringc = 1;
+unsigned int tcheckboxc = 1;
+unsigned int tdrawc = 1;
+unsigned int tlistc = 1;
+unsigned int tfilelistc = 1;
+unsigned int tmenuc = 1;
+unsigned int tpmenuc = 1;
+unsigned int tscrollc = 1;
+unsigned int tcomboc = 1;
+unsigned int tfiledialogc =1;
+unsigned int titemmenuc =1;
+unsigned int ttimerc =1;
 
 void
 resetcontrolscount (void)

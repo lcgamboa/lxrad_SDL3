@@ -76,10 +76,10 @@ public:
   void SetInc(int v);
   int GetInc (void);
   //eventos
-  void EditKeyPress (CControl * control, const uint key, const uint hk, uint mask);
+  void EditKeyPress (CControl * control, const unsigned int key, const unsigned int hk, unsigned int mask);
   void EditFocusOut (CControl * control);
-  void TButtonPress1 (CControl * control, const uint button, const uint x, const uint y, const uint state);
-  void TButtonPress2 (CControl * control, const uint button, const uint x, const uint y, const uint state);
+  void TButtonPress1 (CControl * control, const unsigned int button, const unsigned int x, const unsigned int y, const unsigned int state);
+  void TButtonPress2 (CControl * control, const unsigned int button, const unsigned int x, const unsigned int y, const unsigned int state);
   void (CControl::*EvOnChangeSpin) (CControl * control);
 };
 

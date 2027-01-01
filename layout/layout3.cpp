@@ -37,7 +37,7 @@ CWindow3::editfocusout (CControl * control)
 };
 
 void 
-CWindow3::FileMouseButtonRelease (CControl * control, uint button, uint x, uint y,uint state)
+CWindow3::FileMouseButtonRelease (CControl * control, unsigned int button, unsigned int x, unsigned int y,unsigned int state)
 {
   CToolButton *tb;		
   CEdit *ed;

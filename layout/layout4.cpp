@@ -9,8 +9,8 @@ CWindow4 Window4;
 #include"layout2.h"
 
 void
-CWindow4::checkboxclick (CControl * control, uint button, uint x, uint y,
-			 uint state)
+CWindow4::checkboxclick (CControl * control, unsigned int button, unsigned int x, unsigned int y,
+			 unsigned int state)
 {
   lxStringList List;
   CCheckBox *cb;

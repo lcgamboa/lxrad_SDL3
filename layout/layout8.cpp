@@ -9,7 +9,7 @@ CWindow8 Window8;
 //Implementation
 
 void  
-CWindow8::MenuItensMouseButtonRelease(CControl * control, uint button, uint x, uint y,uint state)
+CWindow8::MenuItensMouseButtonRelease(CControl * control, unsigned int button, unsigned int x, unsigned int y,unsigned int state)
 {
   
   Window8.menu = dynamic_cast<CMenu*>(Window2.GetControlOnFocus ());
@@ -44,7 +44,7 @@ CWindow8::MenuItensMouseButtonRelease(CControl * control, uint button, uint x, u
 
 
 void
-CWindow8::button1_MouseButtonRelease(CControl * control, uint button, uint x, uint y,uint state)
+CWindow8::button1_MouseButtonRelease(CControl * control, unsigned int button, unsigned int x, unsigned int y,unsigned int state)
 {
   lxString item;
   
@@ -66,7 +66,7 @@ CWindow8::button1_MouseButtonRelease(CControl * control, uint button, uint x, ui
 };
 
 void
-CWindow8::button2_MouseButtonRelease(CControl * control, uint button, uint x, uint y,uint state)
+CWindow8::button2_MouseButtonRelease(CControl * control, unsigned int button, unsigned int x, unsigned int y,unsigned int state)
 {
   if(menu)	
     Window2.DestroyChild(Window2.GetChildByName(space2underline(menu->GetName())+"_"+list1.GetSelectedItem()));
@@ -76,7 +76,7 @@ CWindow8::button2_MouseButtonRelease(CControl * control, uint button, uint x, ui
 };
 
 void
-CWindow8::button3_MouseButtonRelease(CControl * control, uint button, uint x, uint y,uint state)
+CWindow8::button3_MouseButtonRelease(CControl * control, unsigned int button, unsigned int x, unsigned int y,unsigned int state)
 {
   int ii;
   lxString item;
@@ -93,7 +93,7 @@ CWindow8::button3_MouseButtonRelease(CControl * control, uint button, uint x, ui
 };
 
 void
-CWindow8::button4_MouseButtonRelease(CControl * control, uint button, uint x, uint y,uint state)
+CWindow8::button4_MouseButtonRelease(CControl * control, unsigned int button, unsigned int x, unsigned int y,unsigned int state)
 {
   int ii;
   lxString item;
@@ -110,7 +110,7 @@ CWindow8::button4_MouseButtonRelease(CControl * control, uint button, uint x, ui
 };
 
 void
-CWindow8::button5_MouseButtonRelease(CControl * control, uint button, uint x, uint y,uint state)
+CWindow8::button5_MouseButtonRelease(CControl * control, unsigned int button, unsigned int x, unsigned int y,unsigned int state)
 {
   
   lxString itens = "";
@@ -129,7 +129,7 @@ CWindow8::button5_MouseButtonRelease(CControl * control, uint button, uint x, ui
 };
 
 void
-CWindow8::button6_MouseButtonRelease(CControl * control, uint button, uint x, uint y,uint state)
+CWindow8::button6_MouseButtonRelease(CControl * control, unsigned int button, unsigned int x, unsigned int y,unsigned int state)
 {
   HideExclusive(); 
 };
